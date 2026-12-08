@@ -1,0 +1,6634 @@
+{
+ "manifest": {
+  "git_commit": null,
+  "data_sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+  "seed": 7,
+  "window_start": "2015-07-15",
+  "window_end": "2017-08-31"
+ },
+ "counts": {
+  "hotel_bookings": 119390,
+  "spa_requests": 16720,
+  "export_files": 224
+ },
+ "idempotence": {
+  "files_loaded": 224,
+  "files_skipped_on_rerun": 224,
+  "files_loaded_on_rerun": 0,
+  "tables_unchanged": true
+ },
+ "data_quality": [
+  {
+   "name": "duplicate export rows",
+   "source": "synthetic",
+   "description": "The same booking row appears more than once in the bronze exports.",
+   "flagged": 74,
+   "planted": 74,
+   "caught": 74,
+   "examples": [
+    "10220",
+    "10555",
+    "10665"
+   ]
+  },
+  {
+   "name": "late corrections",
+   "source": "synthetic",
+   "description": "A booking was re-exported later with a different status; silver keeps the latest.",
+   "flagged": 120,
+   "planted": 120,
+   "caught": 120,
+   "examples": [
+    "10113",
+    "10466",
+    "10819"
+   ]
+  },
+  {
+   "name": "treatments outside the roster",
+   "source": "synthetic",
+   "description": "A therapist delivered a treatment on a day or time with no rostered shift. Utilisation divides by rostered minutes, so each missing shift makes it read slightly high.",
+   "flagged": 12,
+   "planted": 12,
+   "caught": 12,
+   "examples": [
+    "2015-10-02 T05",
+    "2015-12-21 T04",
+    "2016-03-13 T07"
+   ]
+  },
+  {
+   "name": "cancel flag vs status",
+   "source": "real",
+   "description": "is_canceled disagrees with reservation_status (Canceled / No-Show).",
+   "flagged": 0,
+   "planted": null,
+   "caught": null,
+   "examples": []
+  },
+  {
+   "name": "checked-out stays with zero nights",
+   "source": "real",
+   "description": "Day-use or data-entry rows; they add no room-nights.",
+   "flagged": 680,
+   "planted": null,
+   "caught": null,
+   "examples": [
+    "1",
+    "2",
+    "168"
+   ]
+  },
+  {
+   "name": "bookings with zero guests",
+   "source": "real",
+   "description": "No adults, children or babies recorded.",
+   "flagged": 180,
+   "planted": null,
+   "caught": null,
+   "examples": [
+    "2225",
+    "2410",
+    "3182"
+   ]
+  }
+ ],
+ "kpis": {
+  "adr": [
+   {
+    "hotel": "City Hotel",
+    "month": "2015-07-01",
+    "room_revenue": 45675.8,
+    "room_nights": 674,
+    "adr": 67.7682
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-08-01",
+    "room_revenue": 275450.09,
+    "room_nights": 3440,
+    "adr": 80.0727
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-09-01",
+    "room_revenue": 592053.75,
+    "room_nights": 5562,
+    "adr": 106.4462
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-10-01",
+    "room_revenue": 522119.25,
+    "room_nights": 5540,
+    "adr": 94.2454
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-11-01",
+    "room_revenue": 197495.38,
+    "room_nights": 2725,
+    "adr": 72.4754
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-12-01",
+    "room_revenue": 207115.64,
+    "room_nights": 2631,
+    "adr": 78.7213
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-01-01",
+    "room_revenue": 194455.18,
+    "room_nights": 2459,
+    "adr": 79.079
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-02-01",
+    "room_revenue": 306620.56,
+    "room_nights": 3739,
+    "adr": 82.006
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-03-01",
+    "room_revenue": 501314.21,
+    "room_nights": 5748,
+    "adr": 87.2154
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-04-01",
+    "room_revenue": 574066.17,
+    "room_nights": 5829,
+    "adr": 98.4845
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-05-01",
+    "room_revenue": 690767.56,
+    "room_nights": 6260,
+    "adr": 110.3463
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-06-01",
+    "room_revenue": 630082.43,
+    "room_nights": 5833,
+    "adr": 108.0203
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-07-01",
+    "room_revenue": 744938.94,
+    "room_nights": 6608,
+    "adr": 112.7329
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-08-01",
+    "room_revenue": 807605.73,
+    "room_nights": 6809,
+    "adr": 118.6086
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-09-01",
+    "room_revenue": 773896.77,
+    "room_nights": 6515,
+    "adr": 118.7869
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-10-01",
+    "room_revenue": 724021.87,
+    "room_nights": 6536,
+    "adr": 110.7745
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-11-01",
+    "room_revenue": 512576.74,
+    "room_nights": 5291,
+    "adr": 96.8771
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-12-01",
+    "room_revenue": 395765.3,
+    "room_nights": 4153,
+    "adr": 95.2962
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-01-01",
+    "room_revenue": 367719.3,
+    "room_nights": 4110,
+    "adr": 89.4694
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-02-01",
+    "room_revenue": 441617.92,
+    "room_nights": 4837,
+    "adr": 91.3
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-03-01",
+    "room_revenue": 579116.77,
+    "room_nights": 6360,
+    "adr": 91.0561
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-04-01",
+    "room_revenue": 796321.92,
+    "room_nights": 6453,
+    "adr": 123.4034
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-05-01",
+    "room_revenue": 871291.85,
+    "room_nights": 6580,
+    "adr": 132.4152
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-06-01",
+    "room_revenue": 823006.55,
+    "room_nights": 6322,
+    "adr": 130.1814
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-07-01",
+    "room_revenue": 845469.19,
+    "room_nights": 6751,
+    "adr": 125.2361
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-08-01",
+    "room_revenue": 910577.35,
+    "room_nights": 6769,
+    "adr": 134.5217
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-07-01",
+    "room_revenue": 417124.98,
+    "room_nights": 3046,
+    "adr": 136.9419
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-08-01",
+    "room_revenue": 853703.63,
+    "room_nights": 5561,
+    "adr": 153.5162
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-09-01",
+    "room_revenue": 483189.78,
+    "room_nights": 5438,
+    "adr": 88.8543
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-10-01",
+    "room_revenue": 291579.08,
+    "room_nights": 4855,
+    "adr": 60.0575
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-11-01",
+    "room_revenue": 159162.61,
+    "room_nights": 3295,
+    "adr": 48.3043
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-12-01",
+    "room_revenue": 169591.31,
+    "room_nights": 2682,
+    "adr": 63.2332
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-01-01",
+    "room_revenue": 120315.21,
+    "room_nights": 2116,
+    "adr": 56.8597
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-02-01",
+    "room_revenue": 155152.92,
+    "room_nights": 3028,
+    "adr": 51.2394
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-03-01",
+    "room_revenue": 246926.91,
+    "room_nights": 4319,
+    "adr": 57.1722
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-04-01",
+    "room_revenue": 311662.41,
+    "room_nights": 4652,
+    "adr": 66.9954
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-05-01",
+    "room_revenue": 367999.22,
+    "room_nights": 5325,
+    "adr": 69.1078
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-06-01",
+    "room_revenue": 492518.87,
+    "room_nights": 5375,
+    "adr": 91.6314
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-07-01",
+    "room_revenue": 767871.68,
+    "room_nights": 5553,
+    "adr": 138.2805
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-08-01",
+    "room_revenue": 1014810.91,
+    "room_nights": 5612,
+    "adr": 180.8287
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-09-01",
+    "room_revenue": 535535.29,
+    "room_nights": 5405,
+    "adr": 99.0815
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-10-01",
+    "room_revenue": 370739.91,
+    "room_nights": 5373,
+    "adr": 69.0005
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-11-01",
+    "room_revenue": 212374.39,
+    "room_nights": 4052,
+    "adr": 52.4122
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-12-01",
+    "room_revenue": 227019.95,
+    "room_nights": 3227,
+    "adr": 70.3502
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-01-01",
+    "room_revenue": 174882.46,
+    "room_nights": 3130,
+    "adr": 55.873
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-02-01",
+    "room_revenue": 204465.42,
+    "room_nights": 3675,
+    "adr": 55.6368
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-03-01",
+    "room_revenue": 284789.69,
+    "room_nights": 5039,
+    "adr": 56.5171
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-04-01",
+    "room_revenue": 413280.33,
+    "room_nights": 4936,
+    "adr": 83.7278
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-05-01",
+    "room_revenue": 435095.74,
+    "room_nights": 5381,
+    "adr": 80.8578
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-06-01",
+    "room_revenue": 590282.86,
+    "room_nights": 5244,
+    "adr": 112.5635
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-07-01",
+    "room_revenue": 914044.05,
+    "room_nights": 5534,
+    "adr": 165.1688
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-08-01",
+    "room_revenue": 1104725.11,
+    "room_nights": 5604,
+    "adr": 197.1315
+   }
+  ],
+  "cancellation_by_lead_time": [
+   {
+    "hotel": "City Hotel",
+    "lead_band": "0-6 days",
+    "band_start": 0,
+    "bookings": 10039,
+    "cancelled": 1202,
+    "cancellation_rate": 0.1197
+   },
+   {
+    "hotel": "City Hotel",
+    "lead_band": "7-29 days",
+    "band_start": 7,
+    "bookings": 12874,
+    "cancelled": 3812,
+    "cancellation_rate": 0.2961
+   },
+   {
+    "hotel": "City Hotel",
+    "lead_band": "30-89 days",
+    "band_start": 30,
+    "bookings": 20967,
+    "cancelled": 8379,
+    "cancellation_rate": 0.3996
+   },
+   {
+    "hotel": "City Hotel",
+    "lead_band": "90-179 days",
+    "band_start": 90,
+    "bookings": 18138,
+    "cancelled": 8656,
+    "cancellation_rate": 0.4772
+   },
+   {
+    "hotel": "City Hotel",
+    "lead_band": "180+ days",
+    "band_start": 180,
+    "bookings": 16859,
+    "cancelled": 10747,
+    "cancellation_rate": 0.6375
+   },
+   {
+    "hotel": "Resort Hotel",
+    "lead_band": "0-6 days",
+    "band_start": 0,
+    "bookings": 8302,
+    "cancelled": 523,
+    "cancellation_rate": 0.063
+   },
+   {
+    "hotel": "Resort Hotel",
+    "lead_band": "7-29 days",
+    "band_start": 7,
+    "bookings": 6686,
+    "cancelled": 1394,
+    "cancellation_rate": 0.2085
+   },
+   {
+    "hotel": "Resort Hotel",
+    "lead_band": "30-89 days",
+    "band_start": 30,
+    "bookings": 8698,
+    "cancelled": 2828,
+    "cancellation_rate": 0.3251
+   },
+   {
+    "hotel": "Resort Hotel",
+    "lead_band": "90-179 days",
+    "band_start": 90,
+    "bookings": 8045,
+    "cancelled": 3035,
+    "cancellation_rate": 0.3773
+   },
+   {
+    "hotel": "Resort Hotel",
+    "lead_band": "180+ days",
+    "band_start": 180,
+    "bookings": 7756,
+    "cancelled": 3227,
+    "cancellation_rate": 0.4161
+   }
+  ],
+  "hotel_no_show_rate": [
+   {
+    "hotel": "City Hotel",
+    "month": "2015-07-01",
+    "no_shows": 7,
+    "expected_arrivals": 319,
+    "no_show_rate": 0.0219
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-08-01",
+    "no_shows": 15,
+    "expected_arrivals": 1263,
+    "no_show_rate": 0.0119
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-09-01",
+    "no_shows": 30,
+    "expected_arrivals": 2016,
+    "no_show_rate": 0.0149
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-10-01",
+    "no_shows": 10,
+    "expected_arrivals": 2075,
+    "no_show_rate": 0.0048
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-11-01",
+    "no_shows": 24,
+    "expected_arrivals": 958,
+    "no_show_rate": 0.0251
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-12-01",
+    "no_shows": 22,
+    "expected_arrivals": 1008,
+    "no_show_rate": 0.0218
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-01-01",
+    "no_shows": 40,
+    "expected_arrivals": 966,
+    "no_show_rate": 0.0414
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-02-01",
+    "no_shows": 134,
+    "expected_arrivals": 1575,
+    "no_show_rate": 0.0851
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-03-01",
+    "no_shows": 53,
+    "expected_arrivals": 1991,
+    "no_show_rate": 0.0266
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-04-01",
+    "no_shows": 47,
+    "expected_arrivals": 2069,
+    "no_show_rate": 0.0227
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-05-01",
+    "no_shows": 51,
+    "expected_arrivals": 2291,
+    "no_show_rate": 0.0223
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-06-01",
+    "no_shows": 40,
+    "expected_arrivals": 2243,
+    "no_show_rate": 0.0178
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-07-01",
+    "no_shows": 33,
+    "expected_arrivals": 2121,
+    "no_show_rate": 0.0156
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-08-01",
+    "no_shows": 33,
+    "expected_arrivals": 2164,
+    "no_show_rate": 0.0152
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-09-01",
+    "no_shows": 26,
+    "expected_arrivals": 2330,
+    "no_show_rate": 0.0112
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-10-01",
+    "no_shows": 41,
+    "expected_arrivals": 2313,
+    "no_show_rate": 0.0177
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-11-01",
+    "no_shows": 34,
+    "expected_arrivals": 1796,
+    "no_show_rate": 0.0189
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-12-01",
+    "no_shows": 23,
+    "expected_arrivals": 1429,
+    "no_show_rate": 0.0161
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-01-01",
+    "no_shows": 16,
+    "expected_arrivals": 1344,
+    "no_show_rate": 0.0119
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-02-01",
+    "no_shows": 56,
+    "expected_arrivals": 1679,
+    "no_show_rate": 0.0334
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-03-01",
+    "no_shows": 35,
+    "expected_arrivals": 2169,
+    "no_show_rate": 0.0161
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-04-01",
+    "no_shows": 16,
+    "expected_arrivals": 2009,
+    "no_show_rate": 0.008
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-05-01",
+    "no_shows": 50,
+    "expected_arrivals": 2389,
+    "no_show_rate": 0.0209
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-06-01",
+    "no_shows": 24,
+    "expected_arrivals": 2187,
+    "no_show_rate": 0.011
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-07-01",
+    "no_shows": 21,
+    "expected_arrivals": 2256,
+    "no_show_rate": 0.0093
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-08-01",
+    "no_shows": 21,
+    "expected_arrivals": 2023,
+    "no_show_rate": 0.0104
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-07-01",
+    "no_shows": 3,
+    "expected_arrivals": 603,
+    "no_show_rate": 0.005
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-08-01",
+    "no_shows": 5,
+    "expected_arrivals": 1048,
+    "no_show_rate": 0.0048
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-09-01",
+    "no_shows": 8,
+    "expected_arrivals": 1042,
+    "no_show_rate": 0.0077
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-10-01",
+    "no_shows": 8,
+    "expected_arrivals": 1168,
+    "no_show_rate": 0.0068
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-11-01",
+    "no_shows": 15,
+    "expected_arrivals": 935,
+    "no_show_rate": 0.016
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-12-01",
+    "no_shows": 27,
+    "expected_arrivals": 988,
+    "no_show_rate": 0.0273
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-01-01",
+    "no_shows": 10,
+    "expected_arrivals": 775,
+    "no_show_rate": 0.0129
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-02-01",
+    "no_shows": 11,
+    "expected_arrivals": 1124,
+    "no_show_rate": 0.0098
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-03-01",
+    "no_shows": 18,
+    "expected_arrivals": 1427,
+    "no_show_rate": 0.0126
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-04-01",
+    "no_shows": 7,
+    "expected_arrivals": 1352,
+    "no_show_rate": 0.0052
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-05-01",
+    "no_shows": 14,
+    "expected_arrivals": 1337,
+    "no_show_rate": 0.0105
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-06-01",
+    "no_shows": 10,
+    "expected_arrivals": 1003,
+    "no_show_rate": 0.01
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-07-01",
+    "no_shows": 5,
+    "expected_arrivals": 990,
+    "no_show_rate": 0.0051
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-08-01",
+    "no_shows": 6,
+    "expected_arrivals": 1113,
+    "no_show_rate": 0.0054
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-09-01",
+    "no_shows": 3,
+    "expected_arrivals": 1071,
+    "no_show_rate": 0.0028
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-10-01",
+    "no_shows": 14,
+    "expected_arrivals": 1431,
+    "no_show_rate": 0.0098
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-11-01",
+    "no_shows": 5,
+    "expected_arrivals": 1061,
+    "no_show_rate": 0.0047
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-12-01",
+    "no_shows": 10,
+    "expected_arrivals": 1066,
+    "no_show_rate": 0.0094
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-01-01",
+    "no_shows": 9,
+    "expected_arrivals": 1112,
+    "no_show_rate": 0.0081
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-02-01",
+    "no_shows": 28,
+    "expected_arrivals": 1223,
+    "no_show_rate": 0.0229
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-03-01",
+    "no_shows": 16,
+    "expected_arrivals": 1180,
+    "no_show_rate": 0.0136
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-04-01",
+    "no_shows": 7,
+    "expected_arrivals": 1212,
+    "no_show_rate": 0.0058
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-05-01",
+    "no_shows": 17,
+    "expected_arrivals": 1229,
+    "no_show_rate": 0.0138
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-06-01",
+    "no_shows": 10,
+    "expected_arrivals": 1055,
+    "no_show_rate": 0.0095
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-07-01",
+    "no_shows": 10,
+    "expected_arrivals": 1104,
+    "no_show_rate": 0.0091
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-08-01",
+    "no_shows": 12,
+    "expected_arrivals": 1119,
+    "no_show_rate": 0.0107
+   }
+  ],
+  "occupancy": [
+   {
+    "hotel": "City Hotel",
+    "month": "2015-07-01",
+    "room_nights": 674,
+    "capacity_nights": 3842,
+    "occupancy": 0.1754
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-08-01",
+    "room_nights": 3440,
+    "capacity_nights": 7006,
+    "occupancy": 0.491
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-09-01",
+    "room_nights": 5562,
+    "capacity_nights": 6780,
+    "occupancy": 0.8204
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-10-01",
+    "room_nights": 5540,
+    "capacity_nights": 7006,
+    "occupancy": 0.7908
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-11-01",
+    "room_nights": 2725,
+    "capacity_nights": 6780,
+    "occupancy": 0.4019
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-12-01",
+    "room_nights": 2631,
+    "capacity_nights": 7006,
+    "occupancy": 0.3755
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-01-01",
+    "room_nights": 2459,
+    "capacity_nights": 7006,
+    "occupancy": 0.351
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-02-01",
+    "room_nights": 3739,
+    "capacity_nights": 6554,
+    "occupancy": 0.5705
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-03-01",
+    "room_nights": 5748,
+    "capacity_nights": 7006,
+    "occupancy": 0.8204
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-04-01",
+    "room_nights": 5829,
+    "capacity_nights": 6780,
+    "occupancy": 0.8597
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-05-01",
+    "room_nights": 6260,
+    "capacity_nights": 7006,
+    "occupancy": 0.8935
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-06-01",
+    "room_nights": 5833,
+    "capacity_nights": 6780,
+    "occupancy": 0.8603
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-07-01",
+    "room_nights": 6608,
+    "capacity_nights": 7006,
+    "occupancy": 0.9432
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-08-01",
+    "room_nights": 6809,
+    "capacity_nights": 7006,
+    "occupancy": 0.9719
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-09-01",
+    "room_nights": 6515,
+    "capacity_nights": 6780,
+    "occupancy": 0.9609
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-10-01",
+    "room_nights": 6536,
+    "capacity_nights": 7006,
+    "occupancy": 0.9329
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-11-01",
+    "room_nights": 5291,
+    "capacity_nights": 6780,
+    "occupancy": 0.7804
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-12-01",
+    "room_nights": 4153,
+    "capacity_nights": 7006,
+    "occupancy": 0.5928
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-01-01",
+    "room_nights": 4110,
+    "capacity_nights": 7006,
+    "occupancy": 0.5866
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-02-01",
+    "room_nights": 4837,
+    "capacity_nights": 6328,
+    "occupancy": 0.7644
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-03-01",
+    "room_nights": 6360,
+    "capacity_nights": 7006,
+    "occupancy": 0.9078
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-04-01",
+    "room_nights": 6453,
+    "capacity_nights": 6780,
+    "occupancy": 0.9518
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-05-01",
+    "room_nights": 6580,
+    "capacity_nights": 7006,
+    "occupancy": 0.9392
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-06-01",
+    "room_nights": 6322,
+    "capacity_nights": 6780,
+    "occupancy": 0.9324
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-07-01",
+    "room_nights": 6751,
+    "capacity_nights": 7006,
+    "occupancy": 0.9636
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-08-01",
+    "room_nights": 6769,
+    "capacity_nights": 7006,
+    "occupancy": 0.9662
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-07-01",
+    "room_nights": 3046,
+    "capacity_nights": 3179,
+    "occupancy": 0.9582
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-08-01",
+    "room_nights": 5561,
+    "capacity_nights": 5797,
+    "occupancy": 0.9593
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-09-01",
+    "room_nights": 5438,
+    "capacity_nights": 5610,
+    "occupancy": 0.9693
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-10-01",
+    "room_nights": 4855,
+    "capacity_nights": 5797,
+    "occupancy": 0.8375
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-11-01",
+    "room_nights": 3295,
+    "capacity_nights": 5610,
+    "occupancy": 0.5873
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-12-01",
+    "room_nights": 2682,
+    "capacity_nights": 5797,
+    "occupancy": 0.4627
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-01-01",
+    "room_nights": 2116,
+    "capacity_nights": 5797,
+    "occupancy": 0.365
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-02-01",
+    "room_nights": 3028,
+    "capacity_nights": 5423,
+    "occupancy": 0.5584
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-03-01",
+    "room_nights": 4319,
+    "capacity_nights": 5797,
+    "occupancy": 0.745
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-04-01",
+    "room_nights": 4652,
+    "capacity_nights": 5610,
+    "occupancy": 0.8292
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-05-01",
+    "room_nights": 5325,
+    "capacity_nights": 5797,
+    "occupancy": 0.9186
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-06-01",
+    "room_nights": 5375,
+    "capacity_nights": 5610,
+    "occupancy": 0.9581
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-07-01",
+    "room_nights": 5553,
+    "capacity_nights": 5797,
+    "occupancy": 0.9579
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-08-01",
+    "room_nights": 5612,
+    "capacity_nights": 5797,
+    "occupancy": 0.9681
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-09-01",
+    "room_nights": 5405,
+    "capacity_nights": 5610,
+    "occupancy": 0.9635
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-10-01",
+    "room_nights": 5373,
+    "capacity_nights": 5797,
+    "occupancy": 0.9269
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-11-01",
+    "room_nights": 4052,
+    "capacity_nights": 5610,
+    "occupancy": 0.7223
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-12-01",
+    "room_nights": 3227,
+    "capacity_nights": 5797,
+    "occupancy": 0.5567
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-01-01",
+    "room_nights": 3130,
+    "capacity_nights": 5797,
+    "occupancy": 0.5399
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-02-01",
+    "room_nights": 3675,
+    "capacity_nights": 5236,
+    "occupancy": 0.7019
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-03-01",
+    "room_nights": 5039,
+    "capacity_nights": 5797,
+    "occupancy": 0.8692
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-04-01",
+    "room_nights": 4936,
+    "capacity_nights": 5610,
+    "occupancy": 0.8799
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-05-01",
+    "room_nights": 5381,
+    "capacity_nights": 5797,
+    "occupancy": 0.9282
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-06-01",
+    "room_nights": 5244,
+    "capacity_nights": 5610,
+    "occupancy": 0.9348
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-07-01",
+    "room_nights": 5534,
+    "capacity_nights": 5797,
+    "occupancy": 0.9546
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-08-01",
+    "room_nights": 5604,
+    "capacity_nights": 5797,
+    "occupancy": 0.9667
+   }
+  ],
+  "revpar": [
+   {
+    "hotel": "City Hotel",
+    "month": "2015-07-01",
+    "room_revenue": 45675.8,
+    "capacity_nights": 3842,
+    "revpar": 11.8885
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-08-01",
+    "room_revenue": 275450.09,
+    "capacity_nights": 7006,
+    "revpar": 39.3163
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-09-01",
+    "room_revenue": 592053.75,
+    "capacity_nights": 6780,
+    "revpar": 87.3236
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-10-01",
+    "room_revenue": 522119.25,
+    "capacity_nights": 7006,
+    "revpar": 74.5246
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-11-01",
+    "room_revenue": 197495.38,
+    "capacity_nights": 6780,
+    "revpar": 29.1291
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2015-12-01",
+    "room_revenue": 207115.64,
+    "capacity_nights": 7006,
+    "revpar": 29.5626
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-01-01",
+    "room_revenue": 194455.18,
+    "capacity_nights": 7006,
+    "revpar": 27.7555
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-02-01",
+    "room_revenue": 306620.56,
+    "capacity_nights": 6554,
+    "revpar": 46.7837
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-03-01",
+    "room_revenue": 501314.21,
+    "capacity_nights": 7006,
+    "revpar": 71.555
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-04-01",
+    "room_revenue": 574066.17,
+    "capacity_nights": 6780,
+    "revpar": 84.6705
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-05-01",
+    "room_revenue": 690767.56,
+    "capacity_nights": 7006,
+    "revpar": 98.5966
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-06-01",
+    "room_revenue": 630082.43,
+    "capacity_nights": 6780,
+    "revpar": 92.9325
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-07-01",
+    "room_revenue": 744938.94,
+    "capacity_nights": 7006,
+    "revpar": 106.3287
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-08-01",
+    "room_revenue": 807605.73,
+    "capacity_nights": 7006,
+    "revpar": 115.2734
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-09-01",
+    "room_revenue": 773896.77,
+    "capacity_nights": 6780,
+    "revpar": 114.1441
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-10-01",
+    "room_revenue": 724021.87,
+    "capacity_nights": 7006,
+    "revpar": 103.3431
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-11-01",
+    "room_revenue": 512576.74,
+    "capacity_nights": 6780,
+    "revpar": 75.6013
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2016-12-01",
+    "room_revenue": 395765.3,
+    "capacity_nights": 7006,
+    "revpar": 56.4895
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-01-01",
+    "room_revenue": 367719.3,
+    "capacity_nights": 7006,
+    "revpar": 52.4863
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-02-01",
+    "room_revenue": 441617.92,
+    "capacity_nights": 6328,
+    "revpar": 69.7879
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-03-01",
+    "room_revenue": 579116.77,
+    "capacity_nights": 7006,
+    "revpar": 82.6601
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-04-01",
+    "room_revenue": 796321.92,
+    "capacity_nights": 6780,
+    "revpar": 117.4516
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-05-01",
+    "room_revenue": 871291.85,
+    "capacity_nights": 7006,
+    "revpar": 124.3637
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-06-01",
+    "room_revenue": 823006.55,
+    "capacity_nights": 6780,
+    "revpar": 121.3874
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-07-01",
+    "room_revenue": 845469.19,
+    "capacity_nights": 7006,
+    "revpar": 120.6779
+   },
+   {
+    "hotel": "City Hotel",
+    "month": "2017-08-01",
+    "room_revenue": 910577.35,
+    "capacity_nights": 7006,
+    "revpar": 129.9711
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-07-01",
+    "room_revenue": 417124.98,
+    "capacity_nights": 3179,
+    "revpar": 131.2126
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-08-01",
+    "room_revenue": 853703.63,
+    "capacity_nights": 5797,
+    "revpar": 147.2665
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-09-01",
+    "room_revenue": 483189.78,
+    "capacity_nights": 5610,
+    "revpar": 86.1301
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-10-01",
+    "room_revenue": 291579.08,
+    "capacity_nights": 5797,
+    "revpar": 50.2983
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-11-01",
+    "room_revenue": 159162.61,
+    "capacity_nights": 5610,
+    "revpar": 28.3712
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2015-12-01",
+    "room_revenue": 169591.31,
+    "capacity_nights": 5797,
+    "revpar": 29.255
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-01-01",
+    "room_revenue": 120315.21,
+    "capacity_nights": 5797,
+    "revpar": 20.7547
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-02-01",
+    "room_revenue": 155152.92,
+    "capacity_nights": 5423,
+    "revpar": 28.6102
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-03-01",
+    "room_revenue": 246926.91,
+    "capacity_nights": 5797,
+    "revpar": 42.5956
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-04-01",
+    "room_revenue": 311662.41,
+    "capacity_nights": 5610,
+    "revpar": 55.5548
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-05-01",
+    "room_revenue": 367999.22,
+    "capacity_nights": 5797,
+    "revpar": 63.481
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-06-01",
+    "room_revenue": 492518.87,
+    "capacity_nights": 5610,
+    "revpar": 87.793
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-07-01",
+    "room_revenue": 767871.68,
+    "capacity_nights": 5797,
+    "revpar": 132.4602
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-08-01",
+    "room_revenue": 1014810.91,
+    "capacity_nights": 5797,
+    "revpar": 175.0579
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-09-01",
+    "room_revenue": 535535.29,
+    "capacity_nights": 5610,
+    "revpar": 95.4608
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-10-01",
+    "room_revenue": 370739.91,
+    "capacity_nights": 5797,
+    "revpar": 63.9538
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-11-01",
+    "room_revenue": 212374.39,
+    "capacity_nights": 5610,
+    "revpar": 37.8564
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2016-12-01",
+    "room_revenue": 227019.95,
+    "capacity_nights": 5797,
+    "revpar": 39.1616
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-01-01",
+    "room_revenue": 174882.46,
+    "capacity_nights": 5797,
+    "revpar": 30.1678
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-02-01",
+    "room_revenue": 204465.42,
+    "capacity_nights": 5236,
+    "revpar": 39.0499
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-03-01",
+    "room_revenue": 284789.69,
+    "capacity_nights": 5797,
+    "revpar": 49.1271
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-04-01",
+    "room_revenue": 413280.33,
+    "capacity_nights": 5610,
+    "revpar": 73.6685
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-05-01",
+    "room_revenue": 435095.74,
+    "capacity_nights": 5797,
+    "revpar": 75.0553
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-06-01",
+    "room_revenue": 590282.86,
+    "capacity_nights": 5610,
+    "revpar": 105.2198
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-07-01",
+    "room_revenue": 914044.05,
+    "capacity_nights": 5797,
+    "revpar": 157.6754
+   },
+   {
+    "hotel": "Resort Hotel",
+    "month": "2017-08-01",
+    "room_revenue": 1104725.11,
+    "capacity_nights": 5797,
+    "revpar": 190.5684
+   }
+  ],
+  "spa_no_show_rate": [
+   {
+    "month": "2015-07-01",
+    "no_shows": 14,
+    "booked_treatments": 358,
+    "no_show_rate": 0.0391
+   },
+   {
+    "month": "2015-08-01",
+    "no_shows": 30,
+    "booked_treatments": 644,
+    "no_show_rate": 0.0466
+   },
+   {
+    "month": "2015-09-01",
+    "no_shows": 26,
+    "booked_treatments": 622,
+    "no_show_rate": 0.0418
+   },
+   {
+    "month": "2015-10-01",
+    "no_shows": 22,
+    "booked_treatments": 547,
+    "no_show_rate": 0.0402
+   },
+   {
+    "month": "2015-11-01",
+    "no_shows": 17,
+    "booked_treatments": 339,
+    "no_show_rate": 0.0501
+   },
+   {
+    "month": "2015-12-01",
+    "no_shows": 15,
+    "booked_treatments": 297,
+    "no_show_rate": 0.0505
+   },
+   {
+    "month": "2016-01-01",
+    "no_shows": 12,
+    "booked_treatments": 234,
+    "no_show_rate": 0.0513
+   },
+   {
+    "month": "2016-02-01",
+    "no_shows": 20,
+    "booked_treatments": 383,
+    "no_show_rate": 0.0522
+   },
+   {
+    "month": "2016-03-01",
+    "no_shows": 28,
+    "booked_treatments": 509,
+    "no_show_rate": 0.055
+   },
+   {
+    "month": "2016-04-01",
+    "no_shows": 23,
+    "booked_treatments": 521,
+    "no_show_rate": 0.0441
+   },
+   {
+    "month": "2016-05-01",
+    "no_shows": 22,
+    "booked_treatments": 566,
+    "no_show_rate": 0.0389
+   },
+   {
+    "month": "2016-06-01",
+    "no_shows": 35,
+    "booked_treatments": 634,
+    "no_show_rate": 0.0552
+   },
+   {
+    "month": "2016-07-01",
+    "no_shows": 29,
+    "booked_treatments": 649,
+    "no_show_rate": 0.0447
+   },
+   {
+    "month": "2016-08-01",
+    "no_shows": 34,
+    "booked_treatments": 667,
+    "no_show_rate": 0.051
+   },
+   {
+    "month": "2016-09-01",
+    "no_shows": 26,
+    "booked_treatments": 587,
+    "no_show_rate": 0.0443
+   },
+   {
+    "month": "2016-10-01",
+    "no_shows": 27,
+    "booked_treatments": 559,
+    "no_show_rate": 0.0483
+   },
+   {
+    "month": "2016-11-01",
+    "no_shows": 16,
+    "booked_treatments": 433,
+    "no_show_rate": 0.037
+   },
+   {
+    "month": "2016-12-01",
+    "no_shows": 22,
+    "booked_treatments": 401,
+    "no_show_rate": 0.0549
+   },
+   {
+    "month": "2017-01-01",
+    "no_shows": 10,
+    "booked_treatments": 336,
+    "no_show_rate": 0.0298
+   },
+   {
+    "month": "2017-02-01",
+    "no_shows": 13,
+    "booked_treatments": 412,
+    "no_show_rate": 0.0316
+   },
+   {
+    "month": "2017-03-01",
+    "no_shows": 25,
+    "booked_treatments": 489,
+    "no_show_rate": 0.0511
+   },
+   {
+    "month": "2017-04-01",
+    "no_shows": 27,
+    "booked_treatments": 574,
+    "no_show_rate": 0.047
+   },
+   {
+    "month": "2017-05-01",
+    "no_shows": 27,
+    "booked_treatments": 564,
+    "no_show_rate": 0.0479
+   },
+   {
+    "month": "2017-06-01",
+    "no_shows": 30,
+    "booked_treatments": 579,
+    "no_show_rate": 0.0518
+   },
+   {
+    "month": "2017-07-01",
+    "no_shows": 34,
+    "booked_treatments": 692,
+    "no_show_rate": 0.0491
+   },
+   {
+    "month": "2017-08-01",
+    "no_shows": 31,
+    "booked_treatments": 660,
+    "no_show_rate": 0.047
+   }
+  ],
+  "spa_turn_away_rate": [
+   {
+    "weekday": 1,
+    "hour": 9,
+    "live_requests": 78,
+    "turned_away_requests": 1,
+    "turn_away_rate": 0.0128
+   },
+   {
+    "weekday": 1,
+    "hour": 10,
+    "live_requests": 125,
+    "turned_away_requests": 5,
+    "turn_away_rate": 0.04
+   },
+   {
+    "weekday": 1,
+    "hour": 11,
+    "live_requests": 153,
+    "turned_away_requests": 13,
+    "turn_away_rate": 0.085
+   },
+   {
+    "weekday": 1,
+    "hour": 12,
+    "live_requests": 107,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 1,
+    "hour": 13,
+    "live_requests": 105,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 1,
+    "hour": 14,
+    "live_requests": 137,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 1,
+    "hour": 15,
+    "live_requests": 167,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 1,
+    "hour": 16,
+    "live_requests": 201,
+    "turned_away_requests": 20,
+    "turn_away_rate": 0.0995
+   },
+   {
+    "weekday": 1,
+    "hour": 17,
+    "live_requests": 206,
+    "turned_away_requests": 35,
+    "turn_away_rate": 0.1699
+   },
+   {
+    "weekday": 1,
+    "hour": 18,
+    "live_requests": 185,
+    "turned_away_requests": 52,
+    "turn_away_rate": 0.2811
+   },
+   {
+    "weekday": 1,
+    "hour": 19,
+    "live_requests": 155,
+    "turned_away_requests": 65,
+    "turn_away_rate": 0.4194
+   },
+   {
+    "weekday": 1,
+    "hour": 20,
+    "live_requests": 70,
+    "turned_away_requests": 41,
+    "turn_away_rate": 0.5857
+   },
+   {
+    "weekday": 2,
+    "hour": 9,
+    "live_requests": 76,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 2,
+    "hour": 10,
+    "live_requests": 125,
+    "turned_away_requests": 5,
+    "turn_away_rate": 0.04
+   },
+   {
+    "weekday": 2,
+    "hour": 11,
+    "live_requests": 157,
+    "turned_away_requests": 17,
+    "turn_away_rate": 0.1083
+   },
+   {
+    "weekday": 2,
+    "hour": 12,
+    "live_requests": 133,
+    "turned_away_requests": 2,
+    "turn_away_rate": 0.015
+   },
+   {
+    "weekday": 2,
+    "hour": 13,
+    "live_requests": 108,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 2,
+    "hour": 14,
+    "live_requests": 143,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 2,
+    "hour": 15,
+    "live_requests": 171,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 2,
+    "hour": 16,
+    "live_requests": 195,
+    "turned_away_requests": 13,
+    "turn_away_rate": 0.0667
+   },
+   {
+    "weekday": 2,
+    "hour": 17,
+    "live_requests": 202,
+    "turned_away_requests": 36,
+    "turn_away_rate": 0.1782
+   },
+   {
+    "weekday": 2,
+    "hour": 18,
+    "live_requests": 178,
+    "turned_away_requests": 36,
+    "turn_away_rate": 0.2022
+   },
+   {
+    "weekday": 2,
+    "hour": 19,
+    "live_requests": 156,
+    "turned_away_requests": 65,
+    "turn_away_rate": 0.4167
+   },
+   {
+    "weekday": 2,
+    "hour": 20,
+    "live_requests": 53,
+    "turned_away_requests": 28,
+    "turn_away_rate": 0.5283
+   },
+   {
+    "weekday": 3,
+    "hour": 9,
+    "live_requests": 80,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 3,
+    "hour": 10,
+    "live_requests": 136,
+    "turned_away_requests": 9,
+    "turn_away_rate": 0.0662
+   },
+   {
+    "weekday": 3,
+    "hour": 11,
+    "live_requests": 150,
+    "turned_away_requests": 13,
+    "turn_away_rate": 0.0867
+   },
+   {
+    "weekday": 3,
+    "hour": 12,
+    "live_requests": 118,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 3,
+    "hour": 13,
+    "live_requests": 110,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 3,
+    "hour": 14,
+    "live_requests": 164,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 3,
+    "hour": 15,
+    "live_requests": 186,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 3,
+    "hour": 16,
+    "live_requests": 222,
+    "turned_away_requests": 15,
+    "turn_away_rate": 0.0676
+   },
+   {
+    "weekday": 3,
+    "hour": 17,
+    "live_requests": 245,
+    "turned_away_requests": 62,
+    "turn_away_rate": 0.2531
+   },
+   {
+    "weekday": 3,
+    "hour": 18,
+    "live_requests": 170,
+    "turned_away_requests": 41,
+    "turn_away_rate": 0.2412
+   },
+   {
+    "weekday": 3,
+    "hour": 19,
+    "live_requests": 165,
+    "turned_away_requests": 58,
+    "turn_away_rate": 0.3515
+   },
+   {
+    "weekday": 3,
+    "hour": 20,
+    "live_requests": 71,
+    "turned_away_requests": 44,
+    "turn_away_rate": 0.6197
+   },
+   {
+    "weekday": 4,
+    "hour": 9,
+    "live_requests": 88,
+    "turned_away_requests": 1,
+    "turn_away_rate": 0.0114
+   },
+   {
+    "weekday": 4,
+    "hour": 10,
+    "live_requests": 148,
+    "turned_away_requests": 7,
+    "turn_away_rate": 0.0473
+   },
+   {
+    "weekday": 4,
+    "hour": 11,
+    "live_requests": 186,
+    "turned_away_requests": 22,
+    "turn_away_rate": 0.1183
+   },
+   {
+    "weekday": 4,
+    "hour": 12,
+    "live_requests": 146,
+    "turned_away_requests": 1,
+    "turn_away_rate": 0.0068
+   },
+   {
+    "weekday": 4,
+    "hour": 13,
+    "live_requests": 125,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 4,
+    "hour": 14,
+    "live_requests": 157,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 4,
+    "hour": 15,
+    "live_requests": 183,
+    "turned_away_requests": 2,
+    "turn_away_rate": 0.0109
+   },
+   {
+    "weekday": 4,
+    "hour": 16,
+    "live_requests": 227,
+    "turned_away_requests": 24,
+    "turn_away_rate": 0.1057
+   },
+   {
+    "weekday": 4,
+    "hour": 17,
+    "live_requests": 268,
+    "turned_away_requests": 65,
+    "turn_away_rate": 0.2425
+   },
+   {
+    "weekday": 4,
+    "hour": 18,
+    "live_requests": 214,
+    "turned_away_requests": 65,
+    "turn_away_rate": 0.3037
+   },
+   {
+    "weekday": 4,
+    "hour": 19,
+    "live_requests": 173,
+    "turned_away_requests": 80,
+    "turn_away_rate": 0.4624
+   },
+   {
+    "weekday": 4,
+    "hour": 20,
+    "live_requests": 88,
+    "turned_away_requests": 55,
+    "turn_away_rate": 0.625
+   },
+   {
+    "weekday": 5,
+    "hour": 9,
+    "live_requests": 107,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 5,
+    "hour": 10,
+    "live_requests": 173,
+    "turned_away_requests": 20,
+    "turn_away_rate": 0.1156
+   },
+   {
+    "weekday": 5,
+    "hour": 11,
+    "live_requests": 218,
+    "turned_away_requests": 39,
+    "turn_away_rate": 0.1789
+   },
+   {
+    "weekday": 5,
+    "hour": 12,
+    "live_requests": 168,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 5,
+    "hour": 13,
+    "live_requests": 152,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 5,
+    "hour": 14,
+    "live_requests": 204,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 5,
+    "hour": 15,
+    "live_requests": 222,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 5,
+    "hour": 16,
+    "live_requests": 293,
+    "turned_away_requests": 14,
+    "turn_away_rate": 0.0478
+   },
+   {
+    "weekday": 5,
+    "hour": 17,
+    "live_requests": 295,
+    "turned_away_requests": 42,
+    "turn_away_rate": 0.1424
+   },
+   {
+    "weekday": 5,
+    "hour": 18,
+    "live_requests": 251,
+    "turned_away_requests": 23,
+    "turn_away_rate": 0.0916
+   },
+   {
+    "weekday": 5,
+    "hour": 19,
+    "live_requests": 203,
+    "turned_away_requests": 68,
+    "turn_away_rate": 0.335
+   },
+   {
+    "weekday": 5,
+    "hour": 20,
+    "live_requests": 92,
+    "turned_away_requests": 43,
+    "turn_away_rate": 0.4674
+   },
+   {
+    "weekday": 6,
+    "hour": 9,
+    "live_requests": 148,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 6,
+    "hour": 10,
+    "live_requests": 250,
+    "turned_away_requests": 3,
+    "turn_away_rate": 0.012
+   },
+   {
+    "weekday": 6,
+    "hour": 11,
+    "live_requests": 285,
+    "turned_away_requests": 16,
+    "turn_away_rate": 0.0561
+   },
+   {
+    "weekday": 6,
+    "hour": 12,
+    "live_requests": 230,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 6,
+    "hour": 13,
+    "live_requests": 215,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 6,
+    "hour": 14,
+    "live_requests": 263,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 6,
+    "hour": 15,
+    "live_requests": 330,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 6,
+    "hour": 16,
+    "live_requests": 396,
+    "turned_away_requests": 27,
+    "turn_away_rate": 0.0682
+   },
+   {
+    "weekday": 6,
+    "hour": 17,
+    "live_requests": 386,
+    "turned_away_requests": 93,
+    "turn_away_rate": 0.2409
+   },
+   {
+    "weekday": 6,
+    "hour": 18,
+    "live_requests": 332,
+    "turned_away_requests": 78,
+    "turn_away_rate": 0.2349
+   },
+   {
+    "weekday": 6,
+    "hour": 19,
+    "live_requests": 286,
+    "turned_away_requests": 116,
+    "turn_away_rate": 0.4056
+   },
+   {
+    "weekday": 6,
+    "hour": 20,
+    "live_requests": 133,
+    "turned_away_requests": 87,
+    "turn_away_rate": 0.6541
+   },
+   {
+    "weekday": 7,
+    "hour": 9,
+    "live_requests": 106,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 7,
+    "hour": 10,
+    "live_requests": 197,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 7,
+    "hour": 11,
+    "live_requests": 241,
+    "turned_away_requests": 11,
+    "turn_away_rate": 0.0456
+   },
+   {
+    "weekday": 7,
+    "hour": 12,
+    "live_requests": 191,
+    "turned_away_requests": 2,
+    "turn_away_rate": 0.0105
+   },
+   {
+    "weekday": 7,
+    "hour": 13,
+    "live_requests": 153,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 7,
+    "hour": 14,
+    "live_requests": 203,
+    "turned_away_requests": 0,
+    "turn_away_rate": 0.0
+   },
+   {
+    "weekday": 7,
+    "hour": 15,
+    "live_requests": 269,
+    "turned_away_requests": 3,
+    "turn_away_rate": 0.0112
+   },
+   {
+    "weekday": 7,
+    "hour": 16,
+    "live_requests": 287,
+    "turned_away_requests": 38,
+    "turn_away_rate": 0.1324
+   },
+   {
+    "weekday": 7,
+    "hour": 17,
+    "live_requests": 333,
+    "turned_away_requests": 120,
+    "turn_away_rate": 0.3604
+   },
+   {
+    "weekday": 7,
+    "hour": 18,
+    "live_requests": 288,
+    "turned_away_requests": 122,
+    "turn_away_rate": 0.4236
+   },
+   {
+    "weekday": 7,
+    "hour": 19,
+    "live_requests": 213,
+    "turned_away_requests": 129,
+    "turn_away_rate": 0.6056
+   },
+   {
+    "weekday": 7,
+    "hour": 20,
+    "live_requests": 92,
+    "turned_away_requests": 63,
+    "turn_away_rate": 0.6848
+   }
+  ],
+  "spa_utilisation": [
+   {
+    "weekday": 1,
+    "hour": 9,
+    "booked_minutes": 2044,
+    "rostered_minutes": 13140,
+    "utilisation": 0.1556
+   },
+   {
+    "weekday": 1,
+    "hour": 10,
+    "booked_minutes": 5008,
+    "rostered_minutes": 13140,
+    "utilisation": 0.3811
+   },
+   {
+    "weekday": 1,
+    "hour": 11,
+    "booked_minutes": 6565,
+    "rostered_minutes": 13140,
+    "utilisation": 0.4996
+   },
+   {
+    "weekday": 1,
+    "hour": 12,
+    "booked_minutes": 6521,
+    "rostered_minutes": 13140,
+    "utilisation": 0.4963
+   },
+   {
+    "weekday": 1,
+    "hour": 13,
+    "booked_minutes": 7356,
+    "rostered_minutes": 26460,
+    "utilisation": 0.278
+   },
+   {
+    "weekday": 1,
+    "hour": 14,
+    "booked_minutes": 6967,
+    "rostered_minutes": 26460,
+    "utilisation": 0.2633
+   },
+   {
+    "weekday": 1,
+    "hour": 15,
+    "booked_minutes": 7983,
+    "rostered_minutes": 26460,
+    "utilisation": 0.3017
+   },
+   {
+    "weekday": 1,
+    "hour": 16,
+    "booked_minutes": 8744,
+    "rostered_minutes": 26460,
+    "utilisation": 0.3305
+   },
+   {
+    "weekday": 1,
+    "hour": 17,
+    "booked_minutes": 7799,
+    "rostered_minutes": 13320,
+    "utilisation": 0.5855
+   },
+   {
+    "weekday": 1,
+    "hour": 18,
+    "booked_minutes": 8614,
+    "rostered_minutes": 13320,
+    "utilisation": 0.6467
+   },
+   {
+    "weekday": 1,
+    "hour": 19,
+    "booked_minutes": 7734,
+    "rostered_minutes": 13320,
+    "utilisation": 0.5806
+   },
+   {
+    "weekday": 1,
+    "hour": 20,
+    "booked_minutes": 5255,
+    "rostered_minutes": 13320,
+    "utilisation": 0.3945
+   },
+   {
+    "weekday": 2,
+    "hour": 9,
+    "booked_minutes": 1984,
+    "rostered_minutes": 13320,
+    "utilisation": 0.1489
+   },
+   {
+    "weekday": 2,
+    "hour": 10,
+    "booked_minutes": 5278,
+    "rostered_minutes": 13320,
+    "utilisation": 0.3962
+   },
+   {
+    "weekday": 2,
+    "hour": 11,
+    "booked_minutes": 6450,
+    "rostered_minutes": 13320,
+    "utilisation": 0.4842
+   },
+   {
+    "weekday": 2,
+    "hour": 12,
+    "booked_minutes": 6632,
+    "rostered_minutes": 13320,
+    "utilisation": 0.4979
+   },
+   {
+    "weekday": 2,
+    "hour": 13,
+    "booked_minutes": 8071,
+    "rostered_minutes": 26640,
+    "utilisation": 0.303
+   },
+   {
+    "weekday": 2,
+    "hour": 14,
+    "booked_minutes": 7334,
+    "rostered_minutes": 26640,
+    "utilisation": 0.2753
+   },
+   {
+    "weekday": 2,
+    "hour": 15,
+    "booked_minutes": 8857,
+    "rostered_minutes": 26640,
+    "utilisation": 0.3325
+   },
+   {
+    "weekday": 2,
+    "hour": 16,
+    "booked_minutes": 9110,
+    "rostered_minutes": 26640,
+    "utilisation": 0.342
+   },
+   {
+    "weekday": 2,
+    "hour": 17,
+    "booked_minutes": 8003,
+    "rostered_minutes": 13320,
+    "utilisation": 0.6008
+   },
+   {
+    "weekday": 2,
+    "hour": 18,
+    "booked_minutes": 8275,
+    "rostered_minutes": 13320,
+    "utilisation": 0.6212
+   },
+   {
+    "weekday": 2,
+    "hour": 19,
+    "booked_minutes": 7899,
+    "rostered_minutes": 13320,
+    "utilisation": 0.593
+   },
+   {
+    "weekday": 2,
+    "hour": 20,
+    "booked_minutes": 5007,
+    "rostered_minutes": 13320,
+    "utilisation": 0.3759
+   },
+   {
+    "weekday": 3,
+    "hour": 9,
+    "booked_minutes": 2313,
+    "rostered_minutes": 13440,
+    "utilisation": 0.1721
+   },
+   {
+    "weekday": 3,
+    "hour": 10,
+    "booked_minutes": 4791,
+    "rostered_minutes": 13440,
+    "utilisation": 0.3565
+   },
+   {
+    "weekday": 3,
+    "hour": 11,
+    "booked_minutes": 6856,
+    "rostered_minutes": 13440,
+    "utilisation": 0.5101
+   },
+   {
+    "weekday": 3,
+    "hour": 12,
+    "booked_minutes": 6805,
+    "rostered_minutes": 13440,
+    "utilisation": 0.5063
+   },
+   {
+    "weekday": 3,
+    "hour": 13,
+    "booked_minutes": 8017,
+    "rostered_minutes": 26880,
+    "utilisation": 0.2983
+   },
+   {
+    "weekday": 3,
+    "hour": 14,
+    "booked_minutes": 8093,
+    "rostered_minutes": 26880,
+    "utilisation": 0.3011
+   },
+   {
+    "weekday": 3,
+    "hour": 15,
+    "booked_minutes": 9350,
+    "rostered_minutes": 26880,
+    "utilisation": 0.3478
+   },
+   {
+    "weekday": 3,
+    "hour": 16,
+    "booked_minutes": 9988,
+    "rostered_minutes": 26880,
+    "utilisation": 0.3716
+   },
+   {
+    "weekday": 3,
+    "hour": 17,
+    "booked_minutes": 8728,
+    "rostered_minutes": 13440,
+    "utilisation": 0.6494
+   },
+   {
+    "weekday": 3,
+    "hour": 18,
+    "booked_minutes": 8845,
+    "rostered_minutes": 13440,
+    "utilisation": 0.6581
+   },
+   {
+    "weekday": 3,
+    "hour": 19,
+    "booked_minutes": 8337,
+    "rostered_minutes": 13440,
+    "utilisation": 0.6203
+   },
+   {
+    "weekday": 3,
+    "hour": 20,
+    "booked_minutes": 5577,
+    "rostered_minutes": 13440,
+    "utilisation": 0.415
+   },
+   {
+    "weekday": 4,
+    "hour": 9,
+    "booked_minutes": 2420,
+    "rostered_minutes": 13440,
+    "utilisation": 0.1801
+   },
+   {
+    "weekday": 4,
+    "hour": 10,
+    "booked_minutes": 6080,
+    "rostered_minutes": 13440,
+    "utilisation": 0.4524
+   },
+   {
+    "weekday": 4,
+    "hour": 11,
+    "booked_minutes": 7237,
+    "rostered_minutes": 13440,
+    "utilisation": 0.5385
+   },
+   {
+    "weekday": 4,
+    "hour": 12,
+    "booked_minutes": 7919,
+    "rostered_minutes": 13440,
+    "utilisation": 0.5892
+   },
+   {
+    "weekday": 4,
+    "hour": 13,
+    "booked_minutes": 9599,
+    "rostered_minutes": 26820,
+    "utilisation": 0.3579
+   },
+   {
+    "weekday": 4,
+    "hour": 14,
+    "booked_minutes": 8006,
+    "rostered_minutes": 26820,
+    "utilisation": 0.2985
+   },
+   {
+    "weekday": 4,
+    "hour": 15,
+    "booked_minutes": 9380,
+    "rostered_minutes": 26820,
+    "utilisation": 0.3497
+   },
+   {
+    "weekday": 4,
+    "hour": 16,
+    "booked_minutes": 10155,
+    "rostered_minutes": 26820,
+    "utilisation": 0.3786
+   },
+   {
+    "weekday": 4,
+    "hour": 17,
+    "booked_minutes": 9045,
+    "rostered_minutes": 13380,
+    "utilisation": 0.676
+   },
+   {
+    "weekday": 4,
+    "hour": 18,
+    "booked_minutes": 9164,
+    "rostered_minutes": 13380,
+    "utilisation": 0.6849
+   },
+   {
+    "weekday": 4,
+    "hour": 19,
+    "booked_minutes": 8705,
+    "rostered_minutes": 13380,
+    "utilisation": 0.6506
+   },
+   {
+    "weekday": 4,
+    "hour": 20,
+    "booked_minutes": 5670,
+    "rostered_minutes": 13380,
+    "utilisation": 0.4238
+   },
+   {
+    "weekday": 5,
+    "hour": 9,
+    "booked_minutes": 3070,
+    "rostered_minutes": 13260,
+    "utilisation": 0.2315
+   },
+   {
+    "weekday": 5,
+    "hour": 10,
+    "booked_minutes": 6281,
+    "rostered_minutes": 13260,
+    "utilisation": 0.4737
+   },
+   {
+    "weekday": 5,
+    "hour": 11,
+    "booked_minutes": 7813,
+    "rostered_minutes": 13260,
+    "utilisation": 0.5892
+   },
+   {
+    "weekday": 5,
+    "hour": 12,
+    "booked_minutes": 8298,
+    "rostered_minutes": 13260,
+    "utilisation": 0.6258
+   },
+   {
+    "weekday": 5,
+    "hour": 13,
+    "booked_minutes": 11982,
+    "rostered_minutes": 33180,
+    "utilisation": 0.3611
+   },
+   {
+    "weekday": 5,
+    "hour": 14,
+    "booked_minutes": 11367,
+    "rostered_minutes": 33180,
+    "utilisation": 0.3426
+   },
+   {
+    "weekday": 5,
+    "hour": 15,
+    "booked_minutes": 11421,
+    "rostered_minutes": 33180,
+    "utilisation": 0.3442
+   },
+   {
+    "weekday": 5,
+    "hour": 16,
+    "booked_minutes": 12312,
+    "rostered_minutes": 33180,
+    "utilisation": 0.3711
+   },
+   {
+    "weekday": 5,
+    "hour": 17,
+    "booked_minutes": 12416,
+    "rostered_minutes": 19920,
+    "utilisation": 0.6233
+   },
+   {
+    "weekday": 5,
+    "hour": 18,
+    "booked_minutes": 12820,
+    "rostered_minutes": 19920,
+    "utilisation": 0.6436
+   },
+   {
+    "weekday": 5,
+    "hour": 19,
+    "booked_minutes": 12516,
+    "rostered_minutes": 19920,
+    "utilisation": 0.6283
+   },
+   {
+    "weekday": 5,
+    "hour": 20,
+    "booked_minutes": 8614,
+    "rostered_minutes": 19920,
+    "utilisation": 0.4324
+   },
+   {
+    "weekday": 6,
+    "hour": 9,
+    "booked_minutes": 4250,
+    "rostered_minutes": 19860,
+    "utilisation": 0.214
+   },
+   {
+    "weekday": 6,
+    "hour": 10,
+    "booked_minutes": 10229,
+    "rostered_minutes": 19860,
+    "utilisation": 0.5151
+   },
+   {
+    "weekday": 6,
+    "hour": 11,
+    "booked_minutes": 12316,
+    "rostered_minutes": 19860,
+    "utilisation": 0.6201
+   },
+   {
+    "weekday": 6,
+    "hour": 12,
+    "booked_minutes": 12861,
+    "rostered_minutes": 19860,
+    "utilisation": 0.6476
+   },
+   {
+    "weekday": 6,
+    "hour": 13,
+    "booked_minutes": 15902,
+    "rostered_minutes": 39780,
+    "utilisation": 0.3997
+   },
+   {
+    "weekday": 6,
+    "hour": 14,
+    "booked_minutes": 13275,
+    "rostered_minutes": 39780,
+    "utilisation": 0.3337
+   },
+   {
+    "weekday": 6,
+    "hour": 15,
+    "booked_minutes": 16640,
+    "rostered_minutes": 39780,
+    "utilisation": 0.4183
+   },
+   {
+    "weekday": 6,
+    "hour": 16,
+    "booked_minutes": 17619,
+    "rostered_minutes": 39780,
+    "utilisation": 0.4429
+   },
+   {
+    "weekday": 6,
+    "hour": 17,
+    "booked_minutes": 14420,
+    "rostered_minutes": 19920,
+    "utilisation": 0.7239
+   },
+   {
+    "weekday": 6,
+    "hour": 18,
+    "booked_minutes": 14908,
+    "rostered_minutes": 19920,
+    "utilisation": 0.7484
+   },
+   {
+    "weekday": 6,
+    "hour": 19,
+    "booked_minutes": 14892,
+    "rostered_minutes": 19920,
+    "utilisation": 0.7476
+   },
+   {
+    "weekday": 6,
+    "hour": 20,
+    "booked_minutes": 9758,
+    "rostered_minutes": 19920,
+    "utilisation": 0.4899
+   },
+   {
+    "weekday": 7,
+    "hour": 9,
+    "booked_minutes": 3070,
+    "rostered_minutes": 19920,
+    "utilisation": 0.1541
+   },
+   {
+    "weekday": 7,
+    "hour": 10,
+    "booked_minutes": 7755,
+    "rostered_minutes": 19920,
+    "utilisation": 0.3893
+   },
+   {
+    "weekday": 7,
+    "hour": 11,
+    "booked_minutes": 11074,
+    "rostered_minutes": 19920,
+    "utilisation": 0.5559
+   },
+   {
+    "weekday": 7,
+    "hour": 12,
+    "booked_minutes": 10977,
+    "rostered_minutes": 19920,
+    "utilisation": 0.5511
+   },
+   {
+    "weekday": 7,
+    "hour": 13,
+    "booked_minutes": 11386,
+    "rostered_minutes": 33120,
+    "utilisation": 0.3438
+   },
+   {
+    "weekday": 7,
+    "hour": 14,
+    "booked_minutes": 10987,
+    "rostered_minutes": 33120,
+    "utilisation": 0.3317
+   },
+   {
+    "weekday": 7,
+    "hour": 15,
+    "booked_minutes": 12861,
+    "rostered_minutes": 33120,
+    "utilisation": 0.3883
+   },
+   {
+    "weekday": 7,
+    "hour": 16,
+    "booked_minutes": 13359,
+    "rostered_minutes": 33120,
+    "utilisation": 0.4034
+   },
+   {
+    "weekday": 7,
+    "hour": 17,
+    "booked_minutes": 9744,
+    "rostered_minutes": 13200,
+    "utilisation": 0.7382
+   },
+   {
+    "weekday": 7,
+    "hour": 18,
+    "booked_minutes": 9955,
+    "rostered_minutes": 13200,
+    "utilisation": 0.7542
+   },
+   {
+    "weekday": 7,
+    "hour": 19,
+    "booked_minutes": 9338,
+    "rostered_minutes": 13200,
+    "utilisation": 0.7074
+   },
+   {
+    "weekday": 7,
+    "hour": 20,
+    "booked_minutes": 6254,
+    "rostered_minutes": 13200,
+    "utilisation": 0.4738
+   }
+  ],
+  "staff_to_demand": [
+   {
+    "weekday": 1,
+    "rostered_hours": 3528.0,
+    "live_requests": 1689,
+    "hours_per_10_requests": 20.8881
+   },
+   {
+    "weekday": 2,
+    "rostered_hours": 3552.0,
+    "live_requests": 1697,
+    "hours_per_10_requests": 20.9311
+   },
+   {
+    "weekday": 3,
+    "rostered_hours": 3584.0,
+    "live_requests": 1817,
+    "hours_per_10_requests": 19.7248
+   },
+   {
+    "weekday": 4,
+    "rostered_hours": 3576.0,
+    "live_requests": 2003,
+    "hours_per_10_requests": 17.8532
+   },
+   {
+    "weekday": 5,
+    "rostered_hours": 4424.0,
+    "live_requests": 2378,
+    "hours_per_10_requests": 18.6039
+   },
+   {
+    "weekday": 6,
+    "rostered_hours": 5304.0,
+    "live_requests": 3254,
+    "hours_per_10_requests": 16.2999
+   },
+   {
+    "weekday": 7,
+    "rostered_hours": 4416.0,
+    "live_requests": 2573,
+    "hours_per_10_requests": 17.1628
+   }
+  ]
+ },
+ "weekly": [
+  {
+   "week_start": "2015-07-13",
+   "days": 5,
+   "occupancy": 0.9519,
+   "adr": 130.2984,
+   "revpar": 124.0274,
+   "cancellation_rate": 0.2624,
+   "live_requests": 142,
+   "turn_away_rate": 0.1408,
+   "utilisation": 0.5859,
+   "spa_no_show_rate": 0.041,
+   "spa_revenue": 9570.0
+  },
+  {
+   "week_start": "2015-07-20",
+   "days": 7,
+   "occupancy": 0.9587,
+   "adr": 139.2323,
+   "revpar": 133.4886,
+   "cancellation_rate": 0.2379,
+   "live_requests": 185,
+   "turn_away_rate": 0.173,
+   "utilisation": 0.5514,
+   "spa_no_show_rate": 0.0327,
+   "spa_revenue": 12000.0
+  },
+  {
+   "week_start": "2015-07-27",
+   "days": 7,
+   "occupancy": 0.9542,
+   "adr": 141.8667,
+   "revpar": 135.3641,
+   "cancellation_rate": 0.2771,
+   "live_requests": 162,
+   "turn_away_rate": 0.1975,
+   "utilisation": 0.4707,
+   "spa_no_show_rate": 0.0385,
+   "spa_revenue": 10255.0
+  },
+  {
+   "week_start": "2015-08-03",
+   "days": 7,
+   "occupancy": 0.9595,
+   "adr": 153.2546,
+   "revpar": 147.0495,
+   "cancellation_rate": 0.2441,
+   "live_requests": 161,
+   "turn_away_rate": 0.1366,
+   "utilisation": 0.4928,
+   "spa_no_show_rate": 0.0576,
+   "spa_revenue": 10620.0
+  },
+  {
+   "week_start": "2015-08-10",
+   "days": 7,
+   "occupancy": 0.9687,
+   "adr": 160.1097,
+   "revpar": 155.0948,
+   "cancellation_rate": 0.2869,
+   "live_requests": 167,
+   "turn_away_rate": 0.1497,
+   "utilisation": 0.5221,
+   "spa_no_show_rate": 0.0563,
+   "spa_revenue": 11140.0
+  },
+  {
+   "week_start": "2015-08-17",
+   "days": 7,
+   "occupancy": 0.9687,
+   "adr": 158.1376,
+   "revpar": 153.1844,
+   "cancellation_rate": 0.2234,
+   "live_requests": 197,
+   "turn_away_rate": 0.2081,
+   "utilisation": 0.5566,
+   "spa_no_show_rate": 0.0449,
+   "spa_revenue": 12075.0
+  },
+  {
+   "week_start": "2015-08-24",
+   "days": 7,
+   "occupancy": 0.9603,
+   "adr": 148.3857,
+   "revpar": 142.4911,
+   "cancellation_rate": 0.2614,
+   "live_requests": 187,
+   "turn_away_rate": 0.2032,
+   "utilisation": 0.5156,
+   "spa_no_show_rate": 0.0336,
+   "spa_revenue": 11325.0
+  },
+  {
+   "week_start": "2015-08-31",
+   "days": 7,
+   "occupancy": 0.9557,
+   "adr": 113.3601,
+   "revpar": 108.3373,
+   "cancellation_rate": 0.379,
+   "live_requests": 161,
+   "turn_away_rate": 0.0745,
+   "utilisation": 0.5378,
+   "spa_no_show_rate": 0.047,
+   "spa_revenue": 11665.0
+  },
+  {
+   "week_start": "2015-09-07",
+   "days": 7,
+   "occupancy": 0.9679,
+   "adr": 98.8072,
+   "revpar": 95.637,
+   "cancellation_rate": 0.2474,
+   "live_requests": 162,
+   "turn_away_rate": 0.2099,
+   "utilisation": 0.4688,
+   "spa_no_show_rate": 0.0391,
+   "spa_revenue": 10235.0
+  },
+  {
+   "week_start": "2015-09-14",
+   "days": 7,
+   "occupancy": 0.9694,
+   "adr": 79.7762,
+   "revpar": 77.3384,
+   "cancellation_rate": 0.4118,
+   "live_requests": 172,
+   "turn_away_rate": 0.1337,
+   "utilisation": 0.5469,
+   "spa_no_show_rate": 0.0336,
+   "spa_revenue": 11915.0
+  },
+  {
+   "week_start": "2015-09-21",
+   "days": 7,
+   "occupancy": 0.9687,
+   "adr": 77.4174,
+   "revpar": 74.9926,
+   "cancellation_rate": 0.3526,
+   "live_requests": 177,
+   "turn_away_rate": 0.1356,
+   "utilisation": 0.5521,
+   "spa_no_show_rate": 0.0523,
+   "spa_revenue": 11780.0
+  },
+  {
+   "week_start": "2015-09-28",
+   "days": 7,
+   "occupancy": 0.9664,
+   "adr": 66.662,
+   "revpar": 64.4212,
+   "cancellation_rate": 0.3505,
+   "live_requests": 170,
+   "turn_away_rate": 0.1765,
+   "utilisation": 0.541,
+   "spa_no_show_rate": 0.0286,
+   "spa_revenue": 11445.0
+  },
+  {
+   "week_start": "2015-10-05",
+   "days": 7,
+   "occupancy": 0.9519,
+   "adr": 63.921,
+   "revpar": 60.8446,
+   "cancellation_rate": 0.3788,
+   "live_requests": 169,
+   "turn_away_rate": 0.1893,
+   "utilisation": 0.5013,
+   "spa_no_show_rate": 0.0292,
+   "spa_revenue": 10985.0
+  },
+  {
+   "week_start": "2015-10-12",
+   "days": 7,
+   "occupancy": 0.8694,
+   "adr": 56.1811,
+   "revpar": 48.8419,
+   "cancellation_rate": 0.053,
+   "live_requests": 142,
+   "turn_away_rate": 0.1549,
+   "utilisation": 0.4603,
+   "spa_no_show_rate": 0.05,
+   "spa_revenue": 9780.0
+  },
+  {
+   "week_start": "2015-10-19",
+   "days": 7,
+   "occupancy": 0.8571,
+   "adr": 59.4745,
+   "revpar": 50.9781,
+   "cancellation_rate": 0.2486,
+   "live_requests": 138,
+   "turn_away_rate": 0.1087,
+   "utilisation": 0.4466,
+   "spa_no_show_rate": 0.065,
+   "spa_revenue": 9495.0
+  },
+  {
+   "week_start": "2015-10-26",
+   "days": 7,
+   "occupancy": 0.5378,
+   "adr": 53.8432,
+   "revpar": 28.9577,
+   "cancellation_rate": 0.1894,
+   "live_requests": 99,
+   "turn_away_rate": 0.0707,
+   "utilisation": 0.3509,
+   "spa_no_show_rate": 0.0217,
+   "spa_revenue": 7730.0
+  },
+  {
+   "week_start": "2015-11-02",
+   "days": 7,
+   "occupancy": 0.6188,
+   "adr": 46.7716,
+   "revpar": 28.9419,
+   "cancellation_rate": 0.1587,
+   "live_requests": 78,
+   "turn_away_rate": 0.0641,
+   "utilisation": 0.2799,
+   "spa_no_show_rate": 0.0548,
+   "spa_revenue": 5975.0
+  },
+  {
+   "week_start": "2015-11-09",
+   "days": 7,
+   "occupancy": 0.7991,
+   "adr": 49.5101,
+   "revpar": 39.5627,
+   "cancellation_rate": 0.2921,
+   "live_requests": 99,
+   "turn_away_rate": 0.0808,
+   "utilisation": 0.3184,
+   "spa_no_show_rate": 0.022,
+   "spa_revenue": 7080.0
+  },
+  {
+   "week_start": "2015-11-16",
+   "days": 7,
+   "occupancy": 0.6073,
+   "adr": 49.8103,
+   "revpar": 30.2515,
+   "cancellation_rate": 0.1662,
+   "live_requests": 93,
+   "turn_away_rate": 0.0645,
+   "utilisation": 0.3086,
+   "spa_no_show_rate": 0.0805,
+   "spa_revenue": 6475.0
+  },
+  {
+   "week_start": "2015-11-23",
+   "days": 7,
+   "occupancy": 0.3934,
+   "adr": 45.9119,
+   "revpar": 18.0631,
+   "cancellation_rate": 0.0841,
+   "live_requests": 77,
+   "turn_away_rate": 0.0519,
+   "utilisation": 0.2643,
+   "spa_no_show_rate": 0.0548,
+   "spa_revenue": 5660.0
+  },
+  {
+   "week_start": "2015-11-30",
+   "days": 7,
+   "occupancy": 0.4958,
+   "adr": 50.4228,
+   "revpar": 24.9995,
+   "cancellation_rate": 0.3234,
+   "live_requests": 89,
+   "turn_away_rate": 0.191,
+   "utilisation": 0.2637,
+   "spa_no_show_rate": 0.0694,
+   "spa_revenue": 5435.0
+  },
+  {
+   "week_start": "2015-12-07",
+   "days": 7,
+   "occupancy": 0.3056,
+   "adr": 47.8422,
+   "revpar": 14.6195,
+   "cancellation_rate": 0.0685,
+   "live_requests": 45,
+   "turn_away_rate": 0.0,
+   "utilisation": 0.1615,
+   "spa_no_show_rate": 0.0222,
+   "spa_revenue": 3550.0
+  },
+  {
+   "week_start": "2015-12-14",
+   "days": 7,
+   "occupancy": 0.2674,
+   "adr": 44.3372,
+   "revpar": 11.8549,
+   "cancellation_rate": 0.2419,
+   "live_requests": 49,
+   "turn_away_rate": 0.0204,
+   "utilisation": 0.1751,
+   "spa_no_show_rate": 0.0208,
+   "spa_revenue": 3910.0
+  },
+  {
+   "week_start": "2015-12-21",
+   "days": 7,
+   "occupancy": 0.5951,
+   "adr": 58.1078,
+   "revpar": 34.5806,
+   "cancellation_rate": 0.2525,
+   "live_requests": 95,
+   "turn_away_rate": 0.0316,
+   "utilisation": 0.3259,
+   "spa_no_show_rate": 0.0652,
+   "spa_revenue": 6735.0
+  },
+  {
+   "week_start": "2015-12-28",
+   "days": 7,
+   "occupancy": 0.725,
+   "adr": 105.3649,
+   "revpar": 76.3875,
+   "cancellation_rate": 0.2126,
+   "live_requests": 122,
+   "turn_away_rate": 0.1311,
+   "utilisation": 0.401,
+   "spa_no_show_rate": 0.0472,
+   "spa_revenue": 8535.0
+  },
+  {
+   "week_start": "2016-01-04",
+   "days": 7,
+   "occupancy": 0.3606,
+   "adr": 51.4267,
+   "revpar": 18.5435,
+   "cancellation_rate": 0.2083,
+   "live_requests": 51,
+   "turn_away_rate": 0.0196,
+   "utilisation": 0.1875,
+   "spa_no_show_rate": 0.06,
+   "spa_revenue": 3970.0
+  },
+  {
+   "week_start": "2016-01-11",
+   "days": 7,
+   "occupancy": 0.3598,
+   "adr": 44.7807,
+   "revpar": 16.1129,
+   "cancellation_rate": 0.068,
+   "live_requests": 53,
+   "turn_away_rate": 0.0566,
+   "utilisation": 0.1882,
+   "spa_no_show_rate": 0.08,
+   "spa_revenue": 3875.0
+  },
+  {
+   "week_start": "2016-01-18",
+   "days": 7,
+   "occupancy": 0.3147,
+   "adr": 42.2395,
+   "revpar": 13.2946,
+   "cancellation_rate": 0.0638,
+   "live_requests": 39,
+   "turn_away_rate": 0.0,
+   "utilisation": 0.14,
+   "spa_no_show_rate": 0.0256,
+   "spa_revenue": 3075.0
+  },
+  {
+   "week_start": "2016-01-25",
+   "days": 7,
+   "occupancy": 0.2842,
+   "adr": 45.5905,
+   "revpar": 12.9562,
+   "cancellation_rate": 0.0856,
+   "live_requests": 33,
+   "turn_away_rate": 0.0,
+   "utilisation": 0.1159,
+   "spa_no_show_rate": 0.0303,
+   "spa_revenue": 2560.0
+  },
+  {
+   "week_start": "2016-02-01",
+   "days": 7,
+   "occupancy": 0.5302,
+   "adr": 48.4855,
+   "revpar": 25.7058,
+   "cancellation_rate": 0.2234,
+   "live_requests": 89,
+   "turn_away_rate": 0.0,
+   "utilisation": 0.321,
+   "spa_no_show_rate": 0.0562,
+   "spa_revenue": 6795.0
+  },
+  {
+   "week_start": "2016-02-08",
+   "days": 7,
+   "occupancy": 0.6089,
+   "adr": 55.3448,
+   "revpar": 33.6973,
+   "cancellation_rate": 0.3539,
+   "live_requests": 107,
+   "turn_away_rate": 0.1028,
+   "utilisation": 0.3529,
+   "spa_no_show_rate": 0.0521,
+   "spa_revenue": 7550.0
+  },
+  {
+   "week_start": "2016-02-15",
+   "days": 7,
+   "occupancy": 0.466,
+   "adr": 50.6032,
+   "revpar": 23.5813,
+   "cancellation_rate": 0.1197,
+   "live_requests": 80,
+   "turn_away_rate": 0.05,
+   "utilisation": 0.2708,
+   "spa_no_show_rate": 0.0526,
+   "spa_revenue": 5820.0
+  },
+  {
+   "week_start": "2016-02-22",
+   "days": 7,
+   "occupancy": 0.6417,
+   "adr": 50.4573,
+   "revpar": 32.379,
+   "cancellation_rate": 0.3096,
+   "live_requests": 132,
+   "turn_away_rate": 0.1288,
+   "utilisation": 0.4017,
+   "spa_no_show_rate": 0.0522,
+   "spa_revenue": 8560.0
+  },
+  {
+   "week_start": "2016-02-29",
+   "days": 7,
+   "occupancy": 0.5745,
+   "adr": 49.0708,
+   "revpar": 28.1904,
+   "cancellation_rate": 0.262,
+   "live_requests": 103,
+   "turn_away_rate": 0.0583,
+   "utilisation": 0.3424,
+   "spa_no_show_rate": 0.0412,
+   "spa_revenue": 7415.0
+  },
+  {
+   "week_start": "2016-03-07",
+   "days": 7,
+   "occupancy": 0.7349,
+   "adr": 51.5262,
+   "revpar": 37.8673,
+   "cancellation_rate": 0.1453,
+   "live_requests": 126,
+   "turn_away_rate": 0.0317,
+   "utilisation": 0.4657,
+   "spa_no_show_rate": 0.041,
+   "spa_revenue": 9785.0
+  },
+  {
+   "week_start": "2016-03-14",
+   "days": 7,
+   "occupancy": 0.7777,
+   "adr": 49.8645,
+   "revpar": 38.7793,
+   "cancellation_rate": 0.1755,
+   "live_requests": 134,
+   "turn_away_rate": 0.2015,
+   "utilisation": 0.3737,
+   "spa_no_show_rate": 0.0467,
+   "spa_revenue": 8080.0
+  },
+  {
+   "week_start": "2016-03-21",
+   "days": 7,
+   "occupancy": 0.8846,
+   "adr": 70.1644,
+   "revpar": 62.0706,
+   "cancellation_rate": 0.268,
+   "live_requests": 163,
+   "turn_away_rate": 0.1411,
+   "utilisation": 0.5143,
+   "spa_no_show_rate": 0.0786,
+   "spa_revenue": 10695.0
+  },
+  {
+   "week_start": "2016-03-28",
+   "days": 7,
+   "occupancy": 0.7418,
+   "adr": 65.383,
+   "revpar": 48.5003,
+   "cancellation_rate": 0.16,
+   "live_requests": 121,
+   "turn_away_rate": 0.0992,
+   "utilisation": 0.3919,
+   "spa_no_show_rate": 0.055,
+   "spa_revenue": 8405.0
+  },
+  {
+   "week_start": "2016-04-04",
+   "days": 7,
+   "occupancy": 0.7815,
+   "adr": 65.6961,
+   "revpar": 51.3423,
+   "cancellation_rate": 0.1867,
+   "live_requests": 127,
+   "turn_away_rate": 0.1811,
+   "utilisation": 0.3965,
+   "spa_no_show_rate": 0.0481,
+   "spa_revenue": 8535.0
+  },
+  {
+   "week_start": "2016-04-11",
+   "days": 7,
+   "occupancy": 0.8472,
+   "adr": 62.6821,
+   "revpar": 53.105,
+   "cancellation_rate": 0.2722,
+   "live_requests": 137,
+   "turn_away_rate": 0.1168,
+   "utilisation": 0.4516,
+   "spa_no_show_rate": 0.0413,
+   "spa_revenue": 9580.0
+  },
+  {
+   "week_start": "2016-04-18",
+   "days": 7,
+   "occupancy": 0.8892,
+   "adr": 69.2526,
+   "revpar": 61.5814,
+   "cancellation_rate": 0.2977,
+   "live_requests": 159,
+   "turn_away_rate": 0.0755,
+   "utilisation": 0.5085,
+   "spa_no_show_rate": 0.034,
+   "spa_revenue": 11195.0
+  },
+  {
+   "week_start": "2016-04-25",
+   "days": 7,
+   "occupancy": 0.8228,
+   "adr": 70.8841,
+   "revpar": 58.321,
+   "cancellation_rate": 0.3631,
+   "live_requests": 120,
+   "turn_away_rate": 0.075,
+   "utilisation": 0.3971,
+   "spa_no_show_rate": 0.0541,
+   "spa_revenue": 8435.0
+  },
+  {
+   "week_start": "2016-05-02",
+   "days": 7,
+   "occupancy": 0.916,
+   "adr": 66.3465,
+   "revpar": 60.7712,
+   "cancellation_rate": 0.2139,
+   "live_requests": 155,
+   "turn_away_rate": 0.2065,
+   "utilisation": 0.4563,
+   "spa_no_show_rate": 0.0488,
+   "spa_revenue": 9545.0
+  },
+  {
+   "week_start": "2016-05-09",
+   "days": 7,
+   "occupancy": 0.9221,
+   "adr": 66.6939,
+   "revpar": 61.4969,
+   "cancellation_rate": 0.3375,
+   "live_requests": 159,
+   "turn_away_rate": 0.1195,
+   "utilisation": 0.5026,
+   "spa_no_show_rate": 0.0357,
+   "spa_revenue": 10900.0
+  },
+  {
+   "week_start": "2016-05-16",
+   "days": 7,
+   "occupancy": 0.9251,
+   "adr": 70.1075,
+   "revpar": 64.8588,
+   "cancellation_rate": 0.2642,
+   "live_requests": 149,
+   "turn_away_rate": 0.094,
+   "utilisation": 0.4766,
+   "spa_no_show_rate": 0.037,
+   "spa_revenue": 10405.0
+  },
+  {
+   "week_start": "2016-05-23",
+   "days": 7,
+   "occupancy": 0.932,
+   "adr": 69.9122,
+   "revpar": 65.1588,
+   "cancellation_rate": 0.263,
+   "live_requests": 142,
+   "turn_away_rate": 0.1056,
+   "utilisation": 0.4525,
+   "spa_no_show_rate": 0.0394,
+   "spa_revenue": 9860.0
+  },
+  {
+   "week_start": "2016-05-30",
+   "days": 7,
+   "occupancy": 0.9144,
+   "adr": 85.7395,
+   "revpar": 78.4035,
+   "cancellation_rate": 0.2607,
+   "live_requests": 159,
+   "turn_away_rate": 0.1509,
+   "utilisation": 0.487,
+   "spa_no_show_rate": 0.0593,
+   "spa_revenue": 10390.0
+  },
+  {
+   "week_start": "2016-06-06",
+   "days": 7,
+   "occupancy": 0.9626,
+   "adr": 92.9155,
+   "revpar": 89.4373,
+   "cancellation_rate": 0.3127,
+   "live_requests": 181,
+   "turn_away_rate": 0.1547,
+   "utilisation": 0.5592,
+   "spa_no_show_rate": 0.0392,
+   "spa_revenue": 12090.0
+  },
+  {
+   "week_start": "2016-06-13",
+   "days": 7,
+   "occupancy": 0.9595,
+   "adr": 94.2262,
+   "revpar": 90.4111,
+   "cancellation_rate": 0.2761,
+   "live_requests": 173,
+   "turn_away_rate": 0.1387,
+   "utilisation": 0.541,
+   "spa_no_show_rate": 0.0604,
+   "spa_revenue": 11515.0
+  },
+  {
+   "week_start": "2016-06-20",
+   "days": 7,
+   "occupancy": 0.9572,
+   "adr": 90.5492,
+   "revpar": 86.6754,
+   "cancellation_rate": 0.2249,
+   "live_requests": 179,
+   "turn_away_rate": 0.162,
+   "utilisation": 0.5488,
+   "spa_no_show_rate": 0.0333,
+   "spa_revenue": 12000.0
+  },
+  {
+   "week_start": "2016-06-27",
+   "days": 7,
+   "occupancy": 0.9534,
+   "adr": 94.227,
+   "revpar": 89.836,
+   "cancellation_rate": 0.2996,
+   "live_requests": 155,
+   "turn_away_rate": 0.1419,
+   "utilisation": 0.4753,
+   "spa_no_show_rate": 0.0602,
+   "spa_revenue": 10150.0
+  },
+  {
+   "week_start": "2016-07-04",
+   "days": 7,
+   "occupancy": 0.9649,
+   "adr": 109.0347,
+   "revpar": 105.203,
+   "cancellation_rate": 0.2518,
+   "live_requests": 173,
+   "turn_away_rate": 0.1676,
+   "utilisation": 0.513,
+   "spa_no_show_rate": 0.0486,
+   "spa_revenue": 11125.0
+  },
+  {
+   "week_start": "2016-07-11",
+   "days": 7,
+   "occupancy": 0.9664,
+   "adr": 133.5318,
+   "revpar": 129.0433,
+   "cancellation_rate": 0.3822,
+   "live_requests": 178,
+   "turn_away_rate": 0.1573,
+   "utilisation": 0.5456,
+   "spa_no_show_rate": 0.0333,
+   "spa_revenue": 12035.0
+  },
+  {
+   "week_start": "2016-07-18",
+   "days": 7,
+   "occupancy": 0.961,
+   "adr": 160.9754,
+   "revpar": 154.7036,
+   "cancellation_rate": 0.3169,
+   "live_requests": 172,
+   "turn_away_rate": 0.186,
+   "utilisation": 0.5052,
+   "spa_no_show_rate": 0.0714,
+   "spa_revenue": 10750.0
+  },
+  {
+   "week_start": "2016-07-25",
+   "days": 7,
+   "occupancy": 0.9473,
+   "adr": 166.9321,
+   "revpar": 158.1328,
+   "cancellation_rate": 0.2874,
+   "live_requests": 181,
+   "turn_away_rate": 0.1768,
+   "utilisation": 0.5508,
+   "spa_no_show_rate": 0.0403,
+   "spa_revenue": 11900.0
+  },
+  {
+   "week_start": "2016-08-01",
+   "days": 7,
+   "occupancy": 0.9694,
+   "adr": 179.3924,
+   "revpar": 173.9106,
+   "cancellation_rate": 0.3438,
+   "live_requests": 181,
+   "turn_away_rate": 0.1381,
+   "utilisation": 0.5521,
+   "spa_no_show_rate": 0.0449,
+   "spa_revenue": 11970.0
+  },
+  {
+   "week_start": "2016-08-08",
+   "days": 7,
+   "occupancy": 0.9748,
+   "adr": 189.3293,
+   "revpar": 184.5563,
+   "cancellation_rate": 0.3668,
+   "live_requests": 183,
+   "turn_away_rate": 0.1967,
+   "utilisation": 0.5319,
+   "spa_no_show_rate": 0.0408,
+   "spa_revenue": 11635.0
+  },
+  {
+   "week_start": "2016-08-15",
+   "days": 7,
+   "occupancy": 0.971,
+   "adr": 189.6355,
+   "revpar": 184.1304,
+   "cancellation_rate": 0.3511,
+   "live_requests": 210,
+   "turn_away_rate": 0.2429,
+   "utilisation": 0.5749,
+   "spa_no_show_rate": 0.0692,
+   "spa_revenue": 12200.0
+  },
+  {
+   "week_start": "2016-08-22",
+   "days": 7,
+   "occupancy": 0.9687,
+   "adr": 179.8301,
+   "revpar": 174.1975,
+   "cancellation_rate": 0.3342,
+   "live_requests": 195,
+   "turn_away_rate": 0.1846,
+   "utilisation": 0.5755,
+   "spa_no_show_rate": 0.0566,
+   "spa_revenue": 12280.0
+  },
+  {
+   "week_start": "2016-08-29",
+   "days": 7,
+   "occupancy": 0.9618,
+   "adr": 132.5419,
+   "revpar": 127.4792,
+   "cancellation_rate": 0.2971,
+   "live_requests": 179,
+   "turn_away_rate": 0.1844,
+   "utilisation": 0.5488,
+   "spa_no_show_rate": 0.0342,
+   "spa_revenue": 11850.0
+  },
+  {
+   "week_start": "2016-09-05",
+   "days": 7,
+   "occupancy": 0.971,
+   "adr": 109.5405,
+   "revpar": 106.3605,
+   "cancellation_rate": 0.394,
+   "live_requests": 166,
+   "turn_away_rate": 0.1627,
+   "utilisation": 0.4948,
+   "spa_no_show_rate": 0.0288,
+   "spa_revenue": 10835.0
+  },
+  {
+   "week_start": "2016-09-12",
+   "days": 7,
+   "occupancy": 0.961,
+   "adr": 94.5385,
+   "revpar": 90.8552,
+   "cancellation_rate": 0.1563,
+   "live_requests": 154,
+   "turn_away_rate": 0.1234,
+   "utilisation": 0.4863,
+   "spa_no_show_rate": 0.0519,
+   "spa_revenue": 10395.0
+  },
+  {
+   "week_start": "2016-09-19",
+   "days": 7,
+   "occupancy": 0.9481,
+   "adr": 88.81,
+   "revpar": 84.1965,
+   "cancellation_rate": 0.3387,
+   "live_requests": 171,
+   "turn_away_rate": 0.2047,
+   "utilisation": 0.5033,
+   "spa_no_show_rate": 0.0294,
+   "spa_revenue": 11020.0
+  },
+  {
+   "week_start": "2016-09-26",
+   "days": 7,
+   "occupancy": 0.9679,
+   "adr": 84.1344,
+   "revpar": 81.4349,
+   "cancellation_rate": 0.3114,
+   "live_requests": 144,
+   "turn_away_rate": 0.1667,
+   "utilisation": 0.4316,
+   "spa_no_show_rate": 0.0667,
+   "spa_revenue": 9130.0
+  },
+  {
+   "week_start": "2016-10-03",
+   "days": 7,
+   "occupancy": 0.9549,
+   "adr": 72.4074,
+   "revpar": 69.1438,
+   "cancellation_rate": 0.3172,
+   "live_requests": 149,
+   "turn_away_rate": 0.1611,
+   "utilisation": 0.4258,
+   "spa_no_show_rate": 0.048,
+   "spa_revenue": 9315.0
+  },
+  {
+   "week_start": "2016-10-10",
+   "days": 7,
+   "occupancy": 0.9213,
+   "adr": 66.3564,
+   "revpar": 61.1351,
+   "cancellation_rate": 0.1985,
+   "live_requests": 142,
+   "turn_away_rate": 0.1056,
+   "utilisation": 0.4616,
+   "spa_no_show_rate": 0.0394,
+   "spa_revenue": 9985.0
+  },
+  {
+   "week_start": "2016-10-17",
+   "days": 7,
+   "occupancy": 0.9175,
+   "adr": 66.1266,
+   "revpar": 60.6708,
+   "cancellation_rate": 0.3253,
+   "live_requests": 136,
+   "turn_away_rate": 0.0809,
+   "utilisation": 0.4674,
+   "spa_no_show_rate": 0.072,
+   "spa_revenue": 9830.0
+  },
+  {
+   "week_start": "2016-10-24",
+   "days": 7,
+   "occupancy": 0.8976,
+   "adr": 68.2137,
+   "revpar": 61.2307,
+   "cancellation_rate": 0.2839,
+   "live_requests": 143,
+   "turn_away_rate": 0.1119,
+   "utilisation": 0.4583,
+   "spa_no_show_rate": 0.0472,
+   "spa_revenue": 9885.0
+  },
+  {
+   "week_start": "2016-10-31",
+   "days": 7,
+   "occupancy": 0.8953,
+   "adr": 56.2769,
+   "revpar": 50.3869,
+   "cancellation_rate": 0.273,
+   "live_requests": 143,
+   "turn_away_rate": 0.1469,
+   "utilisation": 0.4583,
+   "spa_no_show_rate": 0.0328,
+   "spa_revenue": 9995.0
+  },
+  {
+   "week_start": "2016-11-07",
+   "days": 7,
+   "occupancy": 0.7998,
+   "adr": 53.4706,
+   "revpar": 42.7683,
+   "cancellation_rate": 0.1956,
+   "live_requests": 131,
+   "turn_away_rate": 0.0992,
+   "utilisation": 0.4271,
+   "spa_no_show_rate": 0.0169,
+   "spa_revenue": 9450.0
+  },
+  {
+   "week_start": "2016-11-14",
+   "days": 7,
+   "occupancy": 0.8342,
+   "adr": 50.7823,
+   "revpar": 42.3638,
+   "cancellation_rate": 0.122,
+   "live_requests": 119,
+   "turn_away_rate": 0.0504,
+   "utilisation": 0.3932,
+   "spa_no_show_rate": 0.0708,
+   "spa_revenue": 8305.0
+  },
+  {
+   "week_start": "2016-11-21",
+   "days": 7,
+   "occupancy": 0.5271,
+   "adr": 50.3461,
+   "revpar": 26.5384,
+   "cancellation_rate": 0.2402,
+   "live_requests": 78,
+   "turn_away_rate": 0.0513,
+   "utilisation": 0.2747,
+   "spa_no_show_rate": 0.0135,
+   "spa_revenue": 6140.0
+  },
+  {
+   "week_start": "2016-11-28",
+   "days": 7,
+   "occupancy": 0.4721,
+   "adr": 53.9404,
+   "revpar": 25.4661,
+   "cancellation_rate": 0.2268,
+   "live_requests": 75,
+   "turn_away_rate": 0.0133,
+   "utilisation": 0.2767,
+   "spa_no_show_rate": 0.0541,
+   "spa_revenue": 5870.0
+  },
+  {
+   "week_start": "2016-12-05",
+   "days": 7,
+   "occupancy": 0.5233,
+   "adr": 62.3921,
+   "revpar": 32.6498,
+   "cancellation_rate": 0.2153,
+   "live_requests": 88,
+   "turn_away_rate": 0.0341,
+   "utilisation": 0.3138,
+   "spa_no_show_rate": 0.0824,
+   "spa_revenue": 6640.0
+  },
+  {
+   "week_start": "2016-12-12",
+   "days": 7,
+   "occupancy": 0.372,
+   "adr": 50.1167,
+   "revpar": 18.6454,
+   "cancellation_rate": 0.1434,
+   "live_requests": 56,
+   "turn_away_rate": 0.0179,
+   "utilisation": 0.1992,
+   "spa_no_show_rate": 0.0545,
+   "spa_revenue": 4260.0
+  },
+  {
+   "week_start": "2016-12-19",
+   "days": 7,
+   "occupancy": 0.5554,
+   "adr": 62.0384,
+   "revpar": 34.4552,
+   "cancellation_rate": 0.2637,
+   "live_requests": 93,
+   "turn_away_rate": 0.0753,
+   "utilisation": 0.306,
+   "spa_no_show_rate": 0.0581,
+   "spa_revenue": 6640.0
+  },
+  {
+   "week_start": "2016-12-26",
+   "days": 7,
+   "occupancy": 0.8128,
+   "adr": 99.8943,
+   "revpar": 81.1975,
+   "cancellation_rate": 0.2977,
+   "live_requests": 152,
+   "turn_away_rate": 0.1382,
+   "utilisation": 0.4596,
+   "spa_no_show_rate": 0.0382,
+   "spa_revenue": 10020.0
+  },
+  {
+   "week_start": "2017-01-02",
+   "days": 7,
+   "occupancy": 0.5027,
+   "adr": 60.4028,
+   "revpar": 30.3629,
+   "cancellation_rate": 0.187,
+   "live_requests": 82,
+   "turn_away_rate": 0.0244,
+   "utilisation": 0.2962,
+   "spa_no_show_rate": 0.0125,
+   "spa_revenue": 6600.0
+  },
+  {
+   "week_start": "2017-01-09",
+   "days": 7,
+   "occupancy": 0.4332,
+   "adr": 49.2887,
+   "revpar": 21.3496,
+   "cancellation_rate": 0.1532,
+   "live_requests": 67,
+   "turn_away_rate": 0.0,
+   "utilisation": 0.2428,
+   "spa_no_show_rate": 0.0448,
+   "spa_revenue": 5260.0
+  },
+  {
+   "week_start": "2017-01-16",
+   "days": 7,
+   "occupancy": 0.6012,
+   "adr": 54.5732,
+   "revpar": 32.8106,
+   "cancellation_rate": 0.1333,
+   "live_requests": 76,
+   "turn_away_rate": 0.0,
+   "utilisation": 0.2715,
+   "spa_no_show_rate": 0.0395,
+   "spa_revenue": 5975.0
+  },
+  {
+   "week_start": "2017-01-23",
+   "days": 7,
+   "occupancy": 0.615,
+   "adr": 51.6357,
+   "revpar": 31.7546,
+   "cancellation_rate": 0.1513,
+   "live_requests": 75,
+   "turn_away_rate": 0.0,
+   "utilisation": 0.2695,
+   "spa_no_show_rate": 0.0267,
+   "spa_revenue": 5910.0
+  },
+  {
+   "week_start": "2017-01-30",
+   "days": 7,
+   "occupancy": 0.4836,
+   "adr": 49.1248,
+   "revpar": 23.7555,
+   "cancellation_rate": 0.1694,
+   "live_requests": 78,
+   "turn_away_rate": 0.0128,
+   "utilisation": 0.2796,
+   "spa_no_show_rate": 0.0,
+   "spa_revenue": 6130.0
+  },
+  {
+   "week_start": "2017-02-06",
+   "days": 7,
+   "occupancy": 0.5615,
+   "adr": 54.7477,
+   "revpar": 30.7407,
+   "cancellation_rate": 0.2554,
+   "live_requests": 90,
+   "turn_away_rate": 0.0111,
+   "utilisation": 0.3138,
+   "spa_no_show_rate": 0.0562,
+   "spa_revenue": 6710.0
+  },
+  {
+   "week_start": "2017-02-13",
+   "days": 7,
+   "occupancy": 0.8251,
+   "adr": 57.2654,
+   "revpar": 47.2472,
+   "cancellation_rate": 0.2339,
+   "live_requests": 133,
+   "turn_away_rate": 0.0752,
+   "utilisation": 0.4447,
+   "spa_no_show_rate": 0.0325,
+   "spa_revenue": 9680.0
+  },
+  {
+   "week_start": "2017-02-20",
+   "days": 7,
+   "occupancy": 0.8739,
+   "adr": 56.0769,
+   "revpar": 49.0083,
+   "cancellation_rate": 0.2543,
+   "live_requests": 130,
+   "turn_away_rate": 0.0769,
+   "utilisation": 0.4415,
+   "spa_no_show_rate": 0.0333,
+   "spa_revenue": 9335.0
+  },
+  {
+   "week_start": "2017-02-27",
+   "days": 7,
+   "occupancy": 0.8449,
+   "adr": 52.3757,
+   "revpar": 44.2533,
+   "cancellation_rate": 0.2494,
+   "live_requests": 123,
+   "turn_away_rate": 0.0976,
+   "utilisation": 0.4069,
+   "spa_no_show_rate": 0.045,
+   "spa_revenue": 8755.0
+  },
+  {
+   "week_start": "2017-03-06",
+   "days": 7,
+   "occupancy": 0.8266,
+   "adr": 57.8992,
+   "revpar": 47.8586,
+   "cancellation_rate": 0.2857,
+   "live_requests": 123,
+   "turn_away_rate": 0.0813,
+   "utilisation": 0.3887,
+   "spa_no_show_rate": 0.0354,
+   "spa_revenue": 8465.0
+  },
+  {
+   "week_start": "2017-03-13",
+   "days": 7,
+   "occupancy": 0.9015,
+   "adr": 57.309,
+   "revpar": 51.6613,
+   "cancellation_rate": 0.2389,
+   "live_requests": 119,
+   "turn_away_rate": 0.1092,
+   "utilisation": 0.3848,
+   "spa_no_show_rate": 0.0755,
+   "spa_revenue": 8105.0
+  },
+  {
+   "week_start": "2017-03-20",
+   "days": 7,
+   "occupancy": 0.8717,
+   "adr": 56.569,
+   "revpar": 49.3088,
+   "cancellation_rate": 0.2125,
+   "live_requests": 117,
+   "turn_away_rate": 0.0769,
+   "utilisation": 0.3867,
+   "spa_no_show_rate": 0.0556,
+   "spa_revenue": 8290.0
+  },
+  {
+   "week_start": "2017-03-27",
+   "days": 7,
+   "occupancy": 0.8487,
+   "adr": 62.8811,
+   "revpar": 53.3697,
+   "cancellation_rate": 0.2861,
+   "live_requests": 137,
+   "turn_away_rate": 0.0876,
+   "utilisation": 0.4531,
+   "spa_no_show_rate": 0.032,
+   "spa_revenue": 9855.0
+  },
+  {
+   "week_start": "2017-04-03",
+   "days": 7,
+   "occupancy": 0.8762,
+   "adr": 72.2751,
+   "revpar": 63.3305,
+   "cancellation_rate": 0.328,
+   "live_requests": 152,
+   "turn_away_rate": 0.1053,
+   "utilisation": 0.4933,
+   "spa_no_show_rate": 0.0368,
+   "spa_revenue": 10490.0
+  },
+  {
+   "week_start": "2017-04-10",
+   "days": 7,
+   "occupancy": 0.9037,
+   "adr": 97.0732,
+   "revpar": 87.7293,
+   "cancellation_rate": 0.3721,
+   "live_requests": 157,
+   "turn_away_rate": 0.1529,
+   "utilisation": 0.4935,
+   "spa_no_show_rate": 0.0451,
+   "spa_revenue": 10640.0
+  },
+  {
+   "week_start": "2017-04-17",
+   "days": 7,
+   "occupancy": 0.8136,
+   "adr": 82.0779,
+   "revpar": 66.7784,
+   "cancellation_rate": 0.2257,
+   "live_requests": 149,
+   "turn_away_rate": 0.2013,
+   "utilisation": 0.4518,
+   "spa_no_show_rate": 0.0756,
+   "spa_revenue": 9465.0
+  },
+  {
+   "week_start": "2017-04-24",
+   "days": 7,
+   "occupancy": 0.9404,
+   "adr": 86.411,
+   "revpar": 81.262,
+   "cancellation_rate": 0.3048,
+   "live_requests": 167,
+   "turn_away_rate": 0.1557,
+   "utilisation": 0.5117,
+   "spa_no_show_rate": 0.0355,
+   "spa_revenue": 11220.0
+  },
+  {
+   "week_start": "2017-05-01",
+   "days": 7,
+   "occupancy": 0.8717,
+   "adr": 77.8981,
+   "revpar": 67.9005,
+   "cancellation_rate": 0.3623,
+   "live_requests": 139,
+   "turn_away_rate": 0.1511,
+   "utilisation": 0.4637,
+   "spa_no_show_rate": 0.0424,
+   "spa_revenue": 9665.0
+  },
+  {
+   "week_start": "2017-05-08",
+   "days": 7,
+   "occupancy": 0.9198,
+   "adr": 81.3694,
+   "revpar": 74.8424,
+   "cancellation_rate": 0.2835,
+   "live_requests": 170,
+   "turn_away_rate": 0.1471,
+   "utilisation": 0.5708,
+   "spa_no_show_rate": 0.0483,
+   "spa_revenue": 11500.0
+  },
+  {
+   "week_start": "2017-05-15",
+   "days": 7,
+   "occupancy": 0.9572,
+   "adr": 77.145,
+   "revpar": 73.8447,
+   "cancellation_rate": 0.2547,
+   "live_requests": 162,
+   "turn_away_rate": 0.1605,
+   "utilisation": 0.487,
+   "spa_no_show_rate": 0.0441,
+   "spa_revenue": 10495.0
+  },
+  {
+   "week_start": "2017-05-22",
+   "days": 7,
+   "occupancy": 0.9503,
+   "adr": 81.2993,
+   "revpar": 77.2623,
+   "cancellation_rate": 0.2994,
+   "live_requests": 125,
+   "turn_away_rate": 0.088,
+   "utilisation": 0.4102,
+   "spa_no_show_rate": 0.0614,
+   "spa_revenue": 8740.0
+  },
+  {
+   "week_start": "2017-05-29",
+   "days": 7,
+   "occupancy": 0.9305,
+   "adr": 101.211,
+   "revpar": 94.1749,
+   "cancellation_rate": 0.3919,
+   "live_requests": 174,
+   "turn_away_rate": 0.2529,
+   "utilisation": 0.4753,
+   "spa_no_show_rate": 0.0538,
+   "spa_revenue": 10145.0
+  },
+  {
+   "week_start": "2017-06-05",
+   "days": 7,
+   "occupancy": 0.906,
+   "adr": 106.6132,
+   "revpar": 96.5953,
+   "cancellation_rate": 0.3395,
+   "live_requests": 143,
+   "turn_away_rate": 0.1608,
+   "utilisation": 0.4427,
+   "spa_no_show_rate": 0.05,
+   "spa_revenue": 9555.0
+  },
+  {
+   "week_start": "2017-06-12",
+   "days": 7,
+   "occupancy": 0.9435,
+   "adr": 113.3065,
+   "revpar": 106.9011,
+   "cancellation_rate": 0.4138,
+   "live_requests": 171,
+   "turn_away_rate": 0.1813,
+   "utilisation": 0.5208,
+   "spa_no_show_rate": 0.0357,
+   "spa_revenue": 11375.0
+  },
+  {
+   "week_start": "2017-06-19",
+   "days": 7,
+   "occupancy": 0.9565,
+   "adr": 118.719,
+   "revpar": 113.5494,
+   "cancellation_rate": 0.3764,
+   "live_requests": 181,
+   "turn_away_rate": 0.2155,
+   "utilisation": 0.5,
+   "spa_no_show_rate": 0.0493,
+   "spa_revenue": 10760.0
+  },
+  {
+   "week_start": "2017-06-26",
+   "days": 7,
+   "occupancy": 0.9458,
+   "adr": 118.5467,
+   "revpar": 112.1167,
+   "cancellation_rate": 0.3788,
+   "live_requests": 184,
+   "turn_away_rate": 0.1848,
+   "utilisation": 0.5514,
+   "spa_no_show_rate": 0.08,
+   "spa_revenue": 11530.0
+  },
+  {
+   "week_start": "2017-07-03",
+   "days": 7,
+   "occupancy": 0.9694,
+   "adr": 136.4151,
+   "revpar": 132.2466,
+   "cancellation_rate": 0.337,
+   "live_requests": 192,
+   "turn_away_rate": 0.1667,
+   "utilisation": 0.5801,
+   "spa_no_show_rate": 0.05,
+   "spa_revenue": 12470.0
+  },
+  {
+   "week_start": "2017-07-10",
+   "days": 7,
+   "occupancy": 0.9572,
+   "adr": 164.728,
+   "revpar": 157.6808,
+   "cancellation_rate": 0.3435,
+   "live_requests": 188,
+   "turn_away_rate": 0.133,
+   "utilisation": 0.5951,
+   "spa_no_show_rate": 0.0368,
+   "spa_revenue": 13020.0
+  },
+  {
+   "week_start": "2017-07-17",
+   "days": 7,
+   "occupancy": 0.9473,
+   "adr": 181.892,
+   "revpar": 172.3041,
+   "cancellation_rate": 0.3978,
+   "live_requests": 184,
+   "turn_away_rate": 0.1902,
+   "utilisation": 0.5417,
+   "spa_no_show_rate": 0.0336,
+   "spa_revenue": 11805.0
+  },
+  {
+   "week_start": "2017-07-24",
+   "days": 7,
+   "occupancy": 0.9626,
+   "adr": 185.7314,
+   "revpar": 178.7789,
+   "cancellation_rate": 0.398,
+   "live_requests": 187,
+   "turn_away_rate": 0.1872,
+   "utilisation": 0.5534,
+   "spa_no_show_rate": 0.0658,
+   "spa_revenue": 11680.0
+  },
+  {
+   "week_start": "2017-07-31",
+   "days": 7,
+   "occupancy": 0.9587,
+   "adr": 196.3068,
+   "revpar": 188.2086,
+   "cancellation_rate": 0.4244,
+   "live_requests": 199,
+   "turn_away_rate": 0.2714,
+   "utilisation": 0.5345,
+   "spa_no_show_rate": 0.0207,
+   "spa_revenue": 11900.0
+  },
+  {
+   "week_start": "2017-08-07",
+   "days": 7,
+   "occupancy": 0.9725,
+   "adr": 199.7357,
+   "revpar": 194.2426,
+   "cancellation_rate": 0.3476,
+   "live_requests": 192,
+   "turn_away_rate": 0.2292,
+   "utilisation": 0.5273,
+   "spa_no_show_rate": 0.0608,
+   "spa_revenue": 11115.0
+  },
+  {
+   "week_start": "2017-08-14",
+   "days": 7,
+   "occupancy": 0.9756,
+   "adr": 197.7084,
+   "revpar": 192.8752,
+   "cancellation_rate": 0.4122,
+   "live_requests": 192,
+   "turn_away_rate": 0.2604,
+   "utilisation": 0.5286,
+   "spa_no_show_rate": 0.0634,
+   "spa_revenue": 11295.0
+  },
+  {
+   "week_start": "2017-08-21",
+   "days": 7,
+   "occupancy": 0.9733,
+   "adr": 201.734,
+   "revpar": 196.34,
+   "cancellation_rate": 0.3622,
+   "live_requests": 207,
+   "turn_away_rate": 0.1932,
+   "utilisation": 0.5948,
+   "spa_no_show_rate": 0.024,
+   "spa_revenue": 12790.0
+  },
+  {
+   "week_start": "2017-08-28",
+   "days": 4,
+   "occupancy": 0.9238,
+   "adr": 181.267,
+   "revpar": 167.4538,
+   "cancellation_rate": 0.3762,
+   "live_requests": 90,
+   "turn_away_rate": 0.1778,
+   "utilisation": 0.5273,
+   "spa_no_show_rate": 0.0811,
+   "spa_revenue": 5445.0
+  }
+ ],
+ "scenarios": [
+  {
+   "key": "baseline",
+   "name": "Baseline",
+   "change": "Current rota: early 09-17, late 13-21.",
+   "therapist_hours": 256,
+   "service_level": 0.5835978728136852,
+   "hours_meeting_target": 41,
+   "overloaded_hours": 10,
+   "occupancy": 0.5918290252144675,
+   "worst": "Fri 11:00"
+  },
+  {
+   "key": "sat_plus_one",
+   "name": "+1 therapist on Saturday",
+   "change": "One extra late shift on Saturday (+8 therapist-hours).",
+   "therapist_hours": 264,
+   "service_level": 0.6137417361588027,
+   "hours_meeting_target": 41,
+   "overloaded_hours": 8,
+   "occupancy": 0.5738948123291806,
+   "worst": "Fri 11:00"
+  },
+  {
+   "key": "later_peak",
+   "name": "Shift the weekday peak later",
+   "change": "Mon-Fri: one early shift becomes a late shift (same hours).",
+   "therapist_hours": 256,
+   "service_level": 0.601613395794059,
+   "hours_meeting_target": 45,
+   "overloaded_hours": 21,
+   "occupancy": 0.5918290252144675,
+   "worst": "Fri 09:00"
+  },
+  {
+   "key": "later_peak_sat",
+   "name": "Later weekday peak + Saturday cover",
+   "change": "Both changes above together (+8 therapist-hours).",
+   "therapist_hours": 264,
+   "service_level": 0.6317572591391762,
+   "hours_meeting_target": 45,
+   "overloaded_hours": 19,
+   "occupancy": 0.5738948123291806,
+   "worst": "Fri 09:00"
+  },
+  {
+   "key": "to_target",
+   "name": "Staff every hour to target",
+   "change": "Fewest therapists per hour that start 80% within 30 min; ignores shift shapes.",
+   "therapist_hours": 295,
+   "service_level": 0.8968485945204916,
+   "hours_meeting_target": 84,
+   "overloaded_hours": 0,
+   "occupancy": 0.5135872218810293,
+   "worst": "Thu 17:00"
+  },
+  {
+   "key": "demand_minus_20",
+   "name": "Demand 20% lower",
+   "change": "Baseline rota, live demand 20% lower; a sensitivity check, not a forecast.",
+   "therapist_hours": 256,
+   "service_level": 0.7195607272949993,
+   "hours_meeting_target": 47,
+   "overloaded_hours": 4,
+   "occupancy": 0.4734632201715736,
+   "worst": "Sat 17:00"
+  }
+ ],
+ "model_check": [
+  {
+   "weekday": "Mon",
+   "simulated": 0.7164,
+   "erlang_c": 0.6325
+  },
+  {
+   "weekday": "Tue",
+   "simulated": 0.7466,
+   "erlang_c": 0.6317
+  },
+  {
+   "weekday": "Wed",
+   "simulated": 0.7276,
+   "erlang_c": 0.6334
+  },
+  {
+   "weekday": "Thu",
+   "simulated": 0.6895,
+   "erlang_c": 0.5276
+  },
+  {
+   "weekday": "Fri",
+   "simulated": 0.7405,
+   "erlang_c": 0.5951
+  },
+  {
+   "weekday": "Sat",
+   "simulated": 0.7154,
+   "erlang_c": 0.5412
+  },
+  {
+   "weekday": "Sun",
+   "simulated": 0.6658,
+   "erlang_c": 0.5712
+  }
+ ],
+ "grid": {
+  "weekdays": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat",
+   "Sun"
+  ],
+  "hours": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "agents": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "arrivals": [
+   [
+    0.703,
+    1.126,
+    1.378,
+    0.964,
+    0.946,
+    1.234,
+    1.505,
+    1.811,
+    1.856,
+    1.667,
+    1.396,
+    0.631
+   ],
+   [
+    0.685,
+    1.126,
+    1.414,
+    1.198,
+    0.973,
+    1.288,
+    1.541,
+    1.757,
+    1.82,
+    1.604,
+    1.405,
+    0.477
+   ],
+   [
+    0.714,
+    1.214,
+    1.339,
+    1.054,
+    0.982,
+    1.464,
+    1.661,
+    1.982,
+    2.188,
+    1.518,
+    1.473,
+    0.634
+   ],
+   [
+    0.786,
+    1.321,
+    1.661,
+    1.304,
+    1.116,
+    1.402,
+    1.634,
+    2.027,
+    2.393,
+    1.911,
+    1.545,
+    0.786
+   ],
+   [
+    0.964,
+    1.559,
+    1.964,
+    1.514,
+    1.369,
+    1.838,
+    2.0,
+    2.64,
+    2.658,
+    2.261,
+    1.829,
+    0.829
+   ],
+   [
+    1.333,
+    2.252,
+    2.568,
+    2.072,
+    1.937,
+    2.369,
+    2.973,
+    3.568,
+    3.477,
+    2.991,
+    2.577,
+    1.198
+   ],
+   [
+    0.955,
+    1.775,
+    2.171,
+    1.721,
+    1.378,
+    1.829,
+    2.423,
+    2.586,
+    3.0,
+    2.595,
+    1.919,
+    0.829
+   ]
+  ],
+  "baseline": [
+   [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    5,
+    5,
+    5,
+    5,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    6,
+    6,
+    6,
+    6,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    5,
+    5,
+    5,
+    5,
+    2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "service_level": [
+   [
+    [
+     0.3086,
+     0.8785,
+     0.9831,
+     0.9981,
+     0.9998,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.6696,
+     0.9331,
+     0.9886,
+     0.9984,
+     0.9998,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.4827,
+     0.8789,
+     0.9758,
+     0.9958,
+     0.9994,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.7638,
+     0.9575,
+     0.9937,
+     0.9992,
+     0.9999,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.7732,
+     0.9598,
+     0.9941,
+     0.9993,
+     0.9999,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.5959,
+     0.9125,
+     0.984,
+     0.9975,
+     0.9997,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.3684,
+     0.8431,
+     0.9664,
+     0.9938,
+     0.999,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.0234,
+     0.7269,
+     0.9328,
+     0.9855,
+     0.9973,
+     0.9995,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0,
+     0.7058,
+     0.9263,
+     0.9838,
+     0.9969,
+     0.9995,
+     0.9999
+    ],
+    [
+     0.0,
+     0.1985,
+     0.7872,
+     0.9507,
+     0.9901,
+     0.9983,
+     0.9997,
+     1.0
+    ],
+    [
+     0.0,
+     0.4673,
+     0.8742,
+     0.9746,
+     0.9956,
+     0.9993,
+     0.9999,
+     1.0
+    ],
+    [
+     0.4015,
+     0.9028,
+     0.9876,
+     0.9987,
+     0.9999,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    [
+     0.3324,
+     0.8849,
+     0.9843,
+     0.9983,
+     0.9998,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.6696,
+     0.9331,
+     0.9886,
+     0.9984,
+     0.9998,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.4516,
+     0.8693,
+     0.9733,
+     0.9953,
+     0.9993,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.6215,
+     0.9198,
+     0.9857,
+     0.9978,
+     0.9997,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.7591,
+     0.9563,
+     0.9935,
+     0.9992,
+     0.9999,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.5555,
+     0.9008,
+     0.9812,
+     0.997,
+     0.9996,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.333,
+     0.8317,
+     0.9633,
+     0.9931,
+     0.9989,
+     0.9998,
+     1.0
+    ],
+    [
+     0.0,
+     0.0919,
+     0.7507,
+     0.94,
+     0.9874,
+     0.9977,
+     0.9996,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0117,
+     0.7227,
+     0.9316,
+     0.9852,
+     0.9972,
+     0.9995,
+     0.9999
+    ],
+    [
+     0.0,
+     0.2678,
+     0.8104,
+     0.9573,
+     0.9917,
+     0.9986,
+     0.9998,
+     1.0
+    ],
+    [
+     0.0,
+     0.4595,
+     0.8718,
+     0.9739,
+     0.9955,
+     0.9993,
+     0.9999,
+     1.0
+    ],
+    [
+     0.5803,
+     0.945,
+     0.9945,
+     0.9996,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    [
+     0.2932,
+     0.8743,
+     0.9822,
+     0.998,
+     0.9998,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.6102,
+     0.9166,
+     0.9849,
+     0.9977,
+     0.9997,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.5152,
+     0.8888,
+     0.9782,
+     0.9964,
+     0.9995,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.7141,
+     0.9449,
+     0.9912,
+     0.9988,
+     0.9999,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.7542,
+     0.9551,
+     0.9932,
+     0.9991,
+     0.9999,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.4065,
+     0.8552,
+     0.9696,
+     0.9945,
+     0.9991,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.2052,
+     0.7894,
+     0.9514,
+     0.9902,
+     0.9983,
+     0.9997,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.6405,
+     0.9058,
+     0.9782,
+     0.9955,
+     0.9992,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0,
+     0.5129,
+     0.8635,
+     0.9659,
+     0.9924,
+     0.9985,
+     0.9997
+    ],
+    [
+     0.0,
+     0.3554,
+     0.839,
+     0.9653,
+     0.9935,
+     0.9989,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.3982,
+     0.8526,
+     0.9689,
+     0.9944,
+     0.9991,
+     0.9999,
+     1.0
+    ],
+    [
+     0.3974,
+     0.9018,
+     0.9875,
+     0.9987,
+     0.9999,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    [
+     0.1942,
+     0.8467,
+     0.9766,
+     0.9971,
+     0.9997,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.5296,
+     0.8931,
+     0.9793,
+     0.9966,
+     0.9995,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.2052,
+     0.7894,
+     0.9514,
+     0.9902,
+     0.9983,
+     0.9997,
+     1.0
+    ],
+    [
+     0.0,
+     0.5437,
+     0.8973,
+     0.9803,
+     0.9968,
+     0.9995,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.676,
+     0.9348,
+     0.989,
+     0.9984,
+     0.9998,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.4626,
+     0.8728,
+     0.9742,
+     0.9955,
+     0.9993,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.235,
+     0.7994,
+     0.9542,
+     0.9909,
+     0.9984,
+     0.9998,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.6151,
+     0.8975,
+     0.9759,
+     0.995,
+     0.9991,
+     0.9998
+    ],
+    [
+     0.0,
+     0.0,
+     0.3548,
+     0.8084,
+     0.9489,
+     0.9878,
+     0.9974,
+     0.9995
+    ],
+    [
+     0.0,
+     0.0,
+     0.6786,
+     0.9179,
+     0.9815,
+     0.9963,
+     0.9994,
+     0.9999
+    ],
+    [
+     0.0,
+     0.3289,
+     0.8304,
+     0.9629,
+     0.993,
+     0.9988,
+     0.9998,
+     1.0
+    ],
+    [
+     0.1942,
+     0.8467,
+     0.9766,
+     0.9971,
+     0.9997,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    [
+     0.0,
+     0.7638,
+     0.9575,
+     0.9937,
+     0.9992,
+     0.9999,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.3148,
+     0.8258,
+     0.9616,
+     0.9927,
+     0.9988,
+     0.9998,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.6505,
+     0.909,
+     0.9791,
+     0.9957,
+     0.9992,
+     0.9999
+    ],
+    [
+     0.0,
+     0.3597,
+     0.8403,
+     0.9656,
+     0.9936,
+     0.999,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.4903,
+     0.8813,
+     0.9764,
+     0.996,
+     0.9994,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.7144,
+     0.929,
+     0.9845,
+     0.997,
+     0.9995,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0,
+     0.6305,
+     0.9025,
+     0.9773,
+     0.9953,
+     0.9991,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0,
+     0.1172,
+     0.7217,
+     0.9204,
+     0.9795,
+     0.9952,
+     0.999
+    ],
+    [
+     0.0,
+     0.0,
+     0.0976,
+     0.7143,
+     0.9179,
+     0.9787,
+     0.995,
+     0.9989
+    ],
+    [
+     0.0,
+     0.0,
+     0.4598,
+     0.8453,
+     0.9604,
+     0.991,
+     0.9982,
+     0.9997
+    ],
+    [
+     0.0,
+     0.0,
+     0.7186,
+     0.9303,
+     0.9848,
+     0.9971,
+     0.9995,
+     0.9999
+    ],
+    [
+     0.1315,
+     0.8285,
+     0.9726,
+     0.9964,
+     0.9996,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    [
+     0.0,
+     0.52,
+     0.8902,
+     0.9786,
+     0.9964,
+     0.9995,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.4665,
+     0.8476,
+     0.9611,
+     0.9911,
+     0.9982,
+     0.9997
+    ],
+    [
+     0.0,
+     0.0,
+     0.1925,
+     0.7496,
+     0.9298,
+     0.9823,
+     0.996,
+     0.9992
+    ],
+    [
+     0.0,
+     0.0,
+     0.5881,
+     0.8887,
+     0.9733,
+     0.9943,
+     0.9989,
+     0.9998
+    ],
+    [
+     0.0,
+     0.0,
+     0.6649,
+     0.9136,
+     0.9803,
+     0.9961,
+     0.9993,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0,
+     0.3746,
+     0.8155,
+     0.9511,
+     0.9884,
+     0.9975,
+     0.9995
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.5598,
+     0.8638,
+     0.9616,
+     0.9901,
+     0.9977
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0955,
+     0.6872,
+     0.8999,
+     0.9705,
+     0.992
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.1837,
+     0.7218,
+     0.9124,
+     0.9747,
+     0.9933
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.5494,
+     0.86,
+     0.9603,
+     0.9898,
+     0.9976
+    ],
+    [
+     0.0,
+     0.0,
+     0.1833,
+     0.7462,
+     0.9287,
+     0.9819,
+     0.9959,
+     0.9991
+    ],
+    [
+     0.0,
+     0.6215,
+     0.9198,
+     0.9857,
+     0.9978,
+     0.9997,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    [
+     0.0,
+     0.7685,
+     0.9586,
+     0.9939,
+     0.9992,
+     0.9999,
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0694,
+     0.7429,
+     0.9377,
+     0.9868,
+     0.9975,
+     0.9996,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0,
+     0.5241,
+     0.8673,
+     0.967,
+     0.9927,
+     0.9986,
+     0.9997
+    ],
+    [
+     0.0,
+     0.1356,
+     0.7658,
+     0.9445,
+     0.9885,
+     0.9979,
+     0.9997,
+     1.0
+    ],
+    [
+     0.0,
+     0.4827,
+     0.8789,
+     0.9758,
+     0.9958,
+     0.9994,
+     0.9999,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.7186,
+     0.9303,
+     0.9848,
+     0.9971,
+     0.9995,
+     0.9999
+    ],
+    [
+     0.0,
+     0.0,
+     0.3283,
+     0.799,
+     0.9459,
+     0.9869,
+     0.9972,
+     0.9994
+    ],
+    [
+     0.0,
+     0.0,
+     0.1741,
+     0.7428,
+     0.9275,
+     0.9816,
+     0.9958,
+     0.9991
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.544,
+     0.8581,
+     0.9597,
+     0.9896,
+     0.9976
+    ],
+    [
+     0.0,
+     0.0,
+     0.1649,
+     0.7394,
+     0.9264,
+     0.9812,
+     0.9957,
+     0.9991
+    ],
+    [
+     0.0,
+     0.0,
+     0.6744,
+     0.9165,
+     0.9812,
+     0.9962,
+     0.9993,
+     0.9999
+    ],
+    [
+     0.1315,
+     0.8285,
+     0.9726,
+     0.9964,
+     0.9996,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  ],
+  "asa_min": [
+   [
+    [
+     217.9,
+     11.4,
+     1.4,
+     0.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     40.1,
+     5.6,
+     1.0,
+     0.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     86.3,
+     10.5,
+     2.0,
+     0.4,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     25.3,
+     3.5,
+     0.5,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     24.0,
+     3.3,
+     0.5,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     54.9,
+     7.4,
+     1.3,
+     0.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     137.5,
+     14.1,
+     2.7,
+     0.6,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     3307.3,
+     28.0,
+     5.5,
+     1.3,
+     0.3,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     31.0,
+     6.0,
+     1.4,
+     0.3,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     321.9,
+     20.3,
+     4.0,
+     0.9,
+     0.2,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     91.8,
+     11.0,
+     2.1,
+     0.4,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     145.9,
+     8.9,
+     1.0,
+     0.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     195.6,
+     10.7,
+     1.3,
+     0.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     40.1,
+     5.6,
+     1.0,
+     0.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     97.7,
+     11.5,
+     2.2,
+     0.4,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     49.4,
+     6.7,
+     1.2,
+     0.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     25.9,
+     3.6,
+     0.6,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     64.7,
+     8.5,
+     1.6,
+     0.3,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     160.4,
+     15.3,
+     3.0,
+     0.6,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     785.3,
+     24.8,
+     4.9,
+     1.1,
+     0.2,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     6717.5,
+     28.6,
+     5.6,
+     1.3,
+     0.3,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     218.4,
+     17.7,
+     3.5,
+     0.7,
+     0.2,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     94.7,
+     11.2,
+     2.1,
+     0.4,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     71.7,
+     4.8,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     234.3,
+     11.8,
+     1.4,
+     0.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     51.8,
+     7.0,
+     1.3,
+     0.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     75.9,
+     9.6,
+     1.8,
+     0.3,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     32.6,
+     4.6,
+     0.7,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     26.6,
+     3.7,
+     0.6,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     117.3,
+     12.9,
+     2.5,
+     0.5,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     308.8,
+     20.1,
+     4.0,
+     0.9,
+     0.2,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     null,
+     41.5,
+     7.8,
+     1.8,
+     0.4,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     69.5,
+     11.6,
+     2.8,
+     0.7,
+     0.2,
+     0.0
+    ],
+    [
+     null,
+     145.3,
+     14.6,
+     2.8,
+     0.6,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     121.3,
+     13.1,
+     2.5,
+     0.5,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     148.3,
+     9.0,
+     1.0,
+     0.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     400.8,
+     14.9,
+     1.9,
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     71.7,
+     9.2,
+     1.7,
+     0.3,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     308.8,
+     20.1,
+     4.0,
+     0.9,
+     0.2,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     67.8,
+     8.8,
+     1.6,
+     0.3,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     39.0,
+     5.4,
+     0.9,
+     0.2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     93.5,
+     11.1,
+     2.1,
+     0.4,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     259.8,
+     18.9,
+     3.7,
+     0.8,
+     0.2,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     null,
+     46.1,
+     8.5,
+     2.0,
+     0.5,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     131.7,
+     17.1,
+     4.2,
+     1.1,
+     0.3,
+     0.1
+    ],
+    [
+     null,
+     null,
+     35.1,
+     6.8,
+     1.6,
+     0.4,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     163.4,
+     15.5,
+     3.0,
+     0.6,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     400.8,
+     14.9,
+     1.9,
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     null,
+     25.3,
+     3.5,
+     0.5,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     174.2,
+     16.0,
+     3.1,
+     0.7,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     null,
+     39.7,
+     7.5,
+     1.8,
+     0.4,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     142.7,
+     14.4,
+     2.8,
+     0.6,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     83.8,
+     10.3,
+     1.9,
+     0.4,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     null,
+     29.8,
+     5.8,
+     1.3,
+     0.3,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     43.3,
+     8.1,
+     1.9,
+     0.5,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     539.5,
+     27.3,
+     6.5,
+     1.8,
+     0.5,
+     0.1
+    ],
+    [
+     null,
+     null,
+     661.9,
+     28.3,
+     6.7,
+     1.9,
+     0.5,
+     0.1
+    ],
+    [
+     null,
+     null,
+     85.6,
+     13.4,
+     3.3,
+     0.8,
+     0.2,
+     0.1
+    ],
+    [
+     null,
+     null,
+     29.2,
+     5.7,
+     1.3,
+     0.3,
+     0.1,
+     0.0
+    ],
+    [
+     636.0,
+     17.0,
+     2.2,
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     null,
+     74.5,
+     9.5,
+     1.8,
+     0.3,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     null,
+     83.4,
+     13.1,
+     3.2,
+     0.8,
+     0.2,
+     0.0
+    ],
+    [
+     null,
+     null,
+     301.5,
+     23.8,
+     5.7,
+     1.6,
+     0.4,
+     0.1
+    ],
+    [
+     null,
+     null,
+     51.5,
+     9.3,
+     2.2,
+     0.5,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     37.3,
+     7.1,
+     1.7,
+     0.4,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     121.1,
+     16.4,
+     4.0,
+     1.1,
+     0.3,
+     0.1
+    ],
+    [
+     null,
+     null,
+     null,
+     54.3,
+     11.4,
+     3.2,
+     1.0,
+     0.3
+    ],
+    [
+     null,
+     null,
+     null,
+     632.1,
+     30.9,
+     8.2,
+     2.6,
+     0.8
+    ],
+    [
+     null,
+     null,
+     null,
+     297.9,
+     26.4,
+     7.1,
+     2.2,
+     0.7
+    ],
+    [
+     null,
+     null,
+     null,
+     56.6,
+     11.7,
+     3.3,
+     1.0,
+     0.3
+    ],
+    [
+     null,
+     null,
+     319.9,
+     24.2,
+     5.8,
+     1.6,
+     0.4,
+     0.1
+    ],
+    [
+     null,
+     49.4,
+     6.7,
+     1.2,
+     0.2,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     null,
+     24.6,
+     3.4,
+     0.5,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     1064.0,
+     25.8,
+     5.1,
+     1.1,
+     0.3,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     66.5,
+     11.3,
+     2.7,
+     0.7,
+     0.2,
+     0.0
+    ],
+    [
+     null,
+     507.0,
+     22.9,
+     4.5,
+     1.0,
+     0.2,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     86.3,
+     10.5,
+     2.0,
+     0.4,
+     0.1,
+     0.0,
+     0.0
+    ],
+    [
+     null,
+     null,
+     29.2,
+     5.7,
+     1.3,
+     0.3,
+     0.1,
+     0.0
+    ],
+    [
+     null,
+     null,
+     147.9,
+     18.1,
+     4.4,
+     1.2,
+     0.3,
+     0.1
+    ],
+    [
+     null,
+     null,
+     340.5,
+     24.6,
+     5.9,
+     1.6,
+     0.4,
+     0.1
+    ],
+    [
+     null,
+     null,
+     null,
+     57.8,
+     11.9,
+     3.4,
+     1.0,
+     0.3
+    ],
+    [
+     null,
+     null,
+     363.6,
+     25.0,
+     6.0,
+     1.7,
+     0.5,
+     0.1
+    ],
+    [
+     null,
+     null,
+     35.8,
+     6.9,
+     1.6,
+     0.4,
+     0.1,
+     0.0
+    ],
+    [
+     636.0,
+     17.0,
+     2.2,
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  ],
+  "aht_min": 65.62,
+  "target_wait_min": 30.0,
+  "target_sl": 0.8
+ },
+ "brief": {
+  "hotel": "Resort Hotel",
+  "week_start": "2017-08-21",
+  "previous_start": "2017-08-14",
+  "metrics": [
+   {
+    "key": "occupancy",
+    "label": "Resort occupancy (est.)",
+    "unit": "pct",
+    "current": 0.9733,
+    "previous": 0.9756
+   },
+   {
+    "key": "adr",
+    "label": "ADR",
+    "unit": "eur",
+    "current": 201.734,
+    "previous": 197.7084
+   },
+   {
+    "key": "revpar",
+    "label": "RevPAR (est.)",
+    "unit": "eur",
+    "current": 196.34,
+    "previous": 192.8752
+   },
+   {
+    "key": "cancellation_rate",
+    "label": "Cancellation rate (arrivals that week)",
+    "unit": "pct",
+    "current": 0.3622,
+    "previous": 0.4122
+   },
+   {
+    "key": "live_requests",
+    "label": "Spa requests (excl. cancelled)",
+    "unit": "count",
+    "current": 207.0,
+    "previous": 192.0
+   },
+   {
+    "key": "turn_away_rate",
+    "label": "Spa turn-away rate",
+    "unit": "pct",
+    "current": 0.1932,
+    "previous": 0.2604
+   },
+   {
+    "key": "utilisation",
+    "label": "Therapist utilisation",
+    "unit": "pct",
+    "current": 0.5948,
+    "previous": 0.5286
+   },
+   {
+    "key": "spa_no_show_rate",
+    "label": "Spa no-show rate",
+    "unit": "pct",
+    "current": 0.024,
+    "previous": 0.0634
+   },
+   {
+    "key": "spa_revenue",
+    "label": "Spa revenue",
+    "unit": "eur",
+    "current": 12790.0,
+    "previous": 11295.0
+   }
+  ],
+  "narrative": [
+   "Estimated Resort occupancy was 97.3% against 97.6%; RevPAR €196 (+2% on the week before).",
+   "The spa took 207 requests (+8% on the week before) and turned away 19% of them (week before: 26%); therapists were booked 59% of rostered time.",
+   "Bookings due to arrive that week cancelled at 36% (week before: 41%)."
+  ],
+  "recommendations": [
+   {
+    "title": "Staffing: +1 therapist on Saturday",
+    "evidence": "19% of live requests were turned away last week; the three largest blocks by count: Sat 17:00, Fri 18:00, Tue 19:00. On average demand the current rota starts 58% of guests within 30 minutes and is overloaded in 10 of 84 weekly hours.",
+    "action": "One extra late shift on Saturday (+8 therapist-hours): service level 58% to 61%, overloaded hours 10 to 8. Meeting the 80% in 30 minutes target in every hour takes 295 therapist-hours a week (+39), staffed hour by hour.",
+    "basis": "modelled"
+   },
+   {
+    "title": "Fill the quiet hours before cutting cover",
+    "evidence": "Hours under 35% utilisation across the window: 09:00 (18%), 13:00 (34%), 14:00 (31%). Moving early shifts later lifts the hours meeting target from 41 to 45 but leaves 21 hours overloaded instead of 10, so the scenarios do not support moving shifts wholesale.",
+    "action": "Test an off-peak offer or package for those hours and measure their utilisation for four weeks. Not modelled here: the scenarios hold demand fixed.",
+    "basis": "hypothesis"
+   },
+   {
+    "title": "Cancellations: bookings made 180+ days ahead",
+    "evidence": "42% of Resort bookings made 180+ days ahead were cancelled, against 28% for all lead times (7,756 bookings in that band).",
+    "action": "Trial a deposit or a reconfirmation 30 days before arrival for that band and compare its cancellation rate with the months before. A hypothesis: the data does not show why guests cancel.",
+    "basis": "hypothesis"
+   }
+  ]
+ }
+}

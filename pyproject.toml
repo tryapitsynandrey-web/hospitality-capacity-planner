@@ -1,0 +1,58 @@
+[project]
+name = "shiftwise"
+version = "0.1.0"
+description = "Hotel and spa capacity and staffing analytics: an idempotent DuckDB pipeline, KPI SQL, Erlang C staffing scenarios and a weekly operations brief."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Andrii Triapitsyn" }]
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "duckdb>=2.0.1",
+    "jinja2>=3.1.6",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+shiftwise = "shiftwise.cli:app"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shiftwise"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not data' --strict-markers"
+markers = ["data: needs the real dataset cache (run `shiftwise fetch` first)"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.34",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

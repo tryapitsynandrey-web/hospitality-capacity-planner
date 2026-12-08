@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftWise — weekly brief, {{ b.hotel }}, week of {{ b.week_start.strftime("%-d %b %Y") }}</title>
+<meta name="description" content="Weekly operations brief for a resort hotel and its spa: week-on-week KPIs, what changed, and three recommendations with their evidence.">
+<style>{% include "site.css" %}</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">ShiftWise · Weekly brief</p>
+  <h1>{{ b.hotel }} and spa, week of {{ b.week_start.strftime("%-d %B %Y") }}</h1>
+  <p class="lede">Last full week in the data against the week of {{ b.previous_start.strftime("%-d %B") }}. Hotel figures are real bookings; spa figures come from the seeded synthetic spa. Every number and sentence below is generated from the run.</p>
+  <p class="links"><a class="button" href="index.html">Back to the full report</a></p>
+</header>
+
+<section class="panel">
+  <h2>Week on week</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Measure</th><th scope="col" class="num">This week</th><th scope="col" class="num">Week before</th><th scope="col" class="num">Change</th></tr></thead>
+    <tbody>{% for m in b.metrics %}<tr><th scope="row">{{ m.label }}</th><td class="num">{{ m | metric }}</td><td class="num">{{ m | metric("previous") }}</td><td class="num">{{ m | delta }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="sub">Rates change in percentage points; money and counts in percent. Occupancy, ADR and RevPAR cover room-nights falling in the week, including stays that arrived earlier; occupancy and RevPAR divide by estimated room capacity. Cancellation rate covers bookings due to arrive that week and includes no-shows. Spa measures cover treatment slots requested for that week and the therapist shifts rostered in it.</p>
+</section>
+
+<section class="panel">
+  <h2>What changed</h2>
+  <ul>{% for line in b.narrative %}<li>{{ line }}</li>{% endfor %}</ul>
+</section>
+
+<section class="panel">
+  <h2>Recommendations</h2>
+  {% for r in b.recommendations %}
+  <article>
+    <h3>{{ loop.index }}. {{ r.title }} <span class="badge {{ r.basis }}">{{ r.basis }}</span></h3>
+    <p><strong>Evidence.</strong> {{ r.evidence }}</p>
+    <p><strong>Action.</strong> {{ r.action }}</p>
+  </article>
+  {% endfor %}
+  <p class="sub"><span class="badge modelled">modelled</span> backed by the staffing scenarios. <span class="badge hypothesis">hypothesis</span> a test to run; the data here cannot confirm it.</p>
+</section>
+
+<section class="manifest">
+  <p>commit {{ s.manifest.git_commit or "n/a" }} · seed {{ s.manifest.seed }} · data sha256 <code>{{ s.manifest.data_sha256[:12] }}…</code></p>
+</section>
+</main>
+</body>
+</html>

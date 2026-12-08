@@ -1,0 +1,10 @@
+.venv
+.venv.nosync
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+data/cache/
+site/
+*.egg-info/
+data/run/

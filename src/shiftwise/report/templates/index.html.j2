@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftWise — hotel and spa capacity and staffing report</title>
+<meta name="description" content="Hotel occupancy, cancellations and spa staffing from 119,390 real hotel bookings and a seeded synthetic spa: hourly demand, turn-aways, Erlang C staffing scenarios and a weekly ops brief.">
+<style>{% include "site.css" %}</style>
+</head>
+<body>
+<main>
+{% set base = s.scenarios | selectattr("key", "equalto", "baseline") | first %}
+<header>
+  <p class="eyebrow">ShiftWise · Hotel and spa capacity planning</p>
+  <h1>Is the spa staffed for the hours guests want?</h1>
+  <p class="lede">Hotel figures come from {{ "{:,}".format(s.counts.hotel_bookings) }} real bookings at two Portuguese hotels (Hotel Booking Demand, {{ s.manifest.window_start[:7] }} to {{ s.manifest.window_end[:7] }}). The spa is <strong>synthetic and seeded</strong>: {{ "{:,}".format(s.counts.spa_requests) }} treatment requests, whose nightly volume scales with the Resort's reconstructed in-house guest count, booked against a therapist rota. All numbers on this page come from one saved run.</p>
+  <p class="links"><a class="button primary" href="brief.html">Weekly brief</a> <a class="button" href="{{ repo }}/blob/main/docs/kpi-dictionary.md">KPI dictionary</a> <a class="button" href="{{ repo }}">Source on GitHub</a></p>
+  <nav class="toc" aria-label="Sections"><a href="#capacity">Capacity</a><a href="#cancellations">Cancellations</a><a href="#staffing">Staffing</a><a href="#quality">Data quality</a><a href="#limits">Limits</a></nav>
+</header>
+
+<section aria-labelledby="week-title">
+  <h2 id="week-title" class="visually-hidden">Last full week</h2>
+  <p class="sub">Resort Hotel and spa, week of {{ s.brief.week_start.strftime("%-d %b %Y") }}, against the week before.</p>
+  <div class="kpis">
+  {% for m in tiles %}
+    <article class="tile">
+      <h2>{{ m.label }}</h2>
+      <p class="value">{{ m | metric }}</p>
+      <p class="note">{{ m | delta }} · week before {{ m | metric("previous") }}</p>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="capacity" class="panel">
+  <h2>Capacity</h2>
+  <h3>Hotel occupancy by month</h3>
+  <p class="sub">{{ kpi_defs.occupancy.definition }} Room capacity is estimated as each hotel's busiest night, because the source has no room inventory.</p>
+  <figure>
+    <svg viewBox="-48 -16 1000 270" role="img" aria-labelledby="occ-title">
+      <title id="occ-title">Monthly occupancy, City Hotel and Resort Hotel, {{ s.manifest.window_start[:7] }} to {{ s.manifest.window_end[:7] }}</title>
+      {% for t in [0, 0.25, 0.5, 0.75, 1] %}
+      <line class="gridline" x1="0" x2="840" y1="{{ 220 - t * 220 }}" y2="{{ 220 - t * 220 }}"/>
+      <text class="axis" x="-8" y="{{ 224 - t * 220 }}" text-anchor="end">{{ (t * 100) | int }}%</text>
+      {% endfor %}
+      {% for x, label in ticks %}<text class="axis" x="{{ x }}" y="244" text-anchor="middle">{{ label }}</text>{% endfor %}
+      {% for line in lines %}
+      <path d="{{ line.path }}" fill="none" stroke="{{ line.colour }}" stroke-width="2"/>
+      {% for x, y, tip in line.points %}<circle cx="{{ x }}" cy="{{ y }}" r="4" fill="{{ line.colour }}" stroke="#fff" stroke-width="2"><title>{{ tip }}</title></circle>{% endfor %}
+      {% set last = line.points | last %}
+      <text class="axis" x="{{ last[0] + 10 }}" y="{{ line.label_y + 4 }}" style="fill: #0f172a">{{ line.name }}</text>
+      {% endfor %}
+    </svg>
+    <ul class="legend">{% for name, colour in series.items() %}<li><span class="swatch" style="background: {{ colour }}"></span>{{ name }}</li>{% endfor %}</ul>
+  </figure>
+  <p class="sub">Arrivals in the source start on 1 July 2015. The analysis starts on 15 July, which reduces the bias from guests who arrived before the data begins but cannot recover stays longer than two weeks; July 2015 is a half month. Room revenue is reconstructed from each booking's ADR.</p>
+  <details>
+    <summary>Show as table</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Hotel</th><th scope="col">Month</th><th scope="col" class="num">Room-nights</th><th scope="col" class="num">Capacity</th><th scope="col" class="num">Occupancy</th></tr></thead>
+      <tbody>{% for r in s.kpis.occupancy %}<tr><td>{{ r.hotel }}</td><td>{{ r.month[:7] }}</td><td class="num">{{ "{:,}".format(r.room_nights) }}</td><td class="num">{{ "{:,}".format(r.capacity_nights) }}</td><td class="num">{{ r.occupancy | pct(1) }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+
+  <h3>Spa: when demand arrives and when therapists are free</h3>
+  <p class="sub" id="heat-note">Weekday by opening hour, all {{ s.kpis.spa_utilisation | length }} cells summed across the window. Darker means higher; the number in each cell is a percentage.</p>
+  <div class="toggle" role="group" aria-label="Heatmap measure" data-heat-toggle hidden>
+    <button type="button" aria-pressed="true" data-show="heat-away">Turn-away rate</button>
+    <button type="button" aria-pressed="false" data-show="heat-util">Therapist utilisation</button>
+  </div>
+  {% for id, title, cells, top, legend in [("heat-away", "Share of live requests turned away: no start within an hour that also finishes before closing", away_cells, away_top, "turned away"), ("heat-util", "Share of rostered therapist minutes booked for treatments", util_cells, util_top, "of rostered time booked")] %}
+  <figure id="{{ id }}" data-heat>
+    <figcaption class="sub"><strong>{{ title }}.</strong> Scale 0 <span class="ramp" aria-hidden="true"></span> {{ top | pct }} {{ legend }}.</figcaption>
+    <svg viewBox="-48 -26 724 270" role="img" aria-label="{{ title }}, by weekday and hour">
+      {% for h in range(12) %}<text class="axis" x="{{ h * 56 + 27 }}" y="-10" text-anchor="middle">{{ "%02d" | format(h + 9) }}</text>{% endfor %}
+      {% for d in days %}<text class="axis" x="-8" y="{{ loop.index0 * 34 + 21 }}" text-anchor="end">{{ d }}</text>{% endfor %}
+      {% for c in cells %}<g><rect x="{{ c.x }}" y="{{ c.y }}" width="54" height="32" rx="3" fill="{{ c.fill }}"><title>{{ c.tip }}</title></rect><text class="cell-label" x="{{ c.x + 27 }}" y="{{ c.y + 20 }}" text-anchor="middle" fill="{{ c.ink }}" aria-hidden="true">{{ c.label }}</text></g>{% endfor %}
+    </svg>
+  </figure>
+  {% endfor %}
+  <p class="callout">Hours under {{ story.idle_cut | pct }} utilisation across the week: {{ story.idle | join(", ") or "none" }}. Highest turn-away rates before the last hour: {{ story.hot | join(", ") }}. The {{ story.last_hour }} column ({{ story.last_hour_rate | pct }} turned away) sits at closing time, where a guest has little or no room to wait because the treatment must finish before the spa closes; the data does not split those rejections between closing time and busy therapists. Idle hours and turned-away guests in the same week point at the rota's shape, not only its size.</p>
+  <details>
+    <summary>Show as table</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Weekday</th><th scope="col">Hour</th><th scope="col" class="num">Live requests</th><th scope="col" class="num">Turned away</th><th scope="col" class="num">Turn-away rate</th><th scope="col" class="num">Utilisation</th></tr></thead>
+      <tbody>{% for a in s.kpis.spa_turn_away_rate %}{% set u = s.kpis.spa_utilisation[loop.index0] %}<tr><td>{{ days[a.weekday - 1] }}</td><td>{{ "%02d:00" | format(a.hour) }}</td><td class="num">{{ "{:,}".format(a.live_requests) }}</td><td class="num">{{ "{:,}".format(a.turned_away_requests) }}</td><td class="num">{{ a.turn_away_rate | pct(1) }}</td><td class="num">{{ u.utilisation | pct(1) }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+</section>
+
+<section id="cancellations" class="panel">
+  <h2>Cancellations by booking lead time</h2>
+  <p class="sub">{{ kpi_defs.cancellation_by_lead_time.definition }}</p>
+  <div class="bars" role="img" aria-label="Cancellation rate by lead-time band for each hotel">
+    {% for band, bars in lead %}
+    <div class="band">
+      <span class="band-label">{{ band }}</span>
+      <div class="band-bars">{% for b in bars %}<div class="bar-row" title="{{ b.tip }}"><span class="bar" style="width: {{ b.width * 0.8 }}%; background: {{ b.colour }}"></span><span>{{ b.label }}</span><span class="visually-hidden">{{ b.hotel }}</span></div>{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <ul class="legend">{% for name, colour in series.items() %}<li><span class="swatch" style="background: {{ colour }}"></span>{{ name }}</li>{% endfor %}</ul>
+  <p>The further ahead a guest books, the likelier the booking is cancelled, at both hotels. The weekly brief turns this into a deposit or reconfirmation test for the riskiest band; the data does not say why guests cancel.</p>
+  <details>
+    <summary>Show as table</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Hotel</th><th scope="col">Booked ahead</th><th scope="col" class="num">Bookings</th><th scope="col" class="num">Cancelled</th><th scope="col" class="num">Rate</th></tr></thead>
+      <tbody>{% for r in s.kpis.cancellation_by_lead_time %}<tr><td>{{ r.hotel }}</td><td>{{ r.lead_band }}</td><td class="num">{{ "{:,}".format(r.bookings) }}</td><td class="num">{{ "{:,}".format(r.cancelled) }}</td><td class="num">{{ r.cancellation_rate | pct(1) }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+</section>
+
+<section id="staffing" class="panel">
+  <h2>Staffing scenarios</h2>
+  <p>Each opening hour is treated as its own queue (Erlang C): average live requests for that weekday and hour, a handling time of {{ s.grid.aht_min | num(1) }} minutes (mean treatment plus room reset), and a target of {{ s.grid.target_sl | pct }} of guests starting within {{ s.grid.target_wait_min | int }} minutes. This is a sensitivity tool, not a forecast: it assumes Poisson arrivals, one skill and guests who wait however long it takes.</p>
+  <div class="table-wrap"><table>
+    <caption>Weekly therapist-hours against service. An hour is overloaded when its offered load (arrivals × average handling time) is at least the number of therapists on shift, so the steady-state model has no solution. Started within 30 min is modelled by Erlang C and weighted by arrivals; overloaded or unstaffed hours score 0% by convention, not as a prediction that nobody starts. Offered load / rostered hours is the week's arrivals × handling time over therapist-hours.</caption>
+    <thead><tr><th scope="col">Scenario</th><th scope="col">Change</th><th scope="col" class="num">Therapist-hours</th><th scope="col" class="num">Started within 30 min</th><th scope="col" class="num">Hours meeting target</th><th scope="col" class="num">Overloaded hours</th><th scope="col" class="num">Offered load / rostered hours</th></tr></thead>
+    <tbody>{% for r in s.scenarios %}<tr{% if r.key == "baseline" %} class="base"{% endif %}><th scope="row">{{ r.name }}</th><td class="change">{{ r.change }}</td><td class="num">{{ r.therapist_hours }}</td><td class="num">{{ r.service_level | pct }}</td><td class="num">{{ r.hours_meeting_target }} / 84</td><td class="num">{{ r.overloaded_hours }}</td><td class="num">{{ r.occupancy | pct }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% set rec = s.brief.recommendations[0] %}
+  <p class="callout"><strong>Reading.</strong> {{ rec.action }}{% set later = s.scenarios | selectattr("key", "equalto", "later_peak") | first %}{% if later.overloaded_hours > base.overloaded_hours %} Moving shifts later without adding hours trades evening queues for morning ones: {{ later.hours_meeting_target }} hours meet the target instead of {{ base.hours_meeting_target }}, but {{ later.overloaded_hours }} are overloaded instead of {{ base.overloaded_hours }}.{% endif %}</p>
+
+  <h3>Model check: Erlang C against the simulation</h3>
+  <p class="sub">Share of live requests that started within 30 minutes. The simulated spa turns a guest away after an hour, which drains its queue; Erlang C has no abandonment and treats each hour as a steady queue.{% set ns = namespace(lo=1.0, hi=-1.0) %}{% for m in s.model_check %}{% set g = m.simulated - m.erlang_c %}{% set ns.lo = [ns.lo, g] | min %}{% set ns.hi = [ns.hi, g] | max %}{% endfor %}{% if ns.lo > 0 %} In this run Erlang C is lower on all {{ s.model_check | length }} weekdays, by {{ (ns.lo * 100) | round | int }} to {{ (ns.hi * 100) | round | int }} points.{% else %} The two models do not agree in direction on every weekday.{% endif %}</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Weekday</th><th scope="col" class="num">Simulated</th><th scope="col" class="num">Erlang C, current rota</th></tr></thead>
+    <tbody>{% for m in s.model_check %}<tr><th scope="row">{{ m.weekday }}</th><td class="num">{{ m.simulated | pct(1) }}</td><td class="num">{{ m.erlang_c | pct(1) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+
+  <h3>Staffing explorer</h3>
+  <p class="sub">Precomputed: every weekday, hour and team size from 1 to {{ s.grid.agents | last }} was solved when the report was built. The page only looks results up; nothing is recalculated in the browser.</p>
+  <div class="explorer" data-explorer hidden>
+    <div class="controls">
+      <label for="ex-day">Weekday</label>
+      <select id="ex-day">{% for d in s.grid.weekdays %}<option value="{{ loop.index0 }}"{% if d == "Sat" %} selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+      <label for="ex-hour">Hour</label>
+      <select id="ex-hour">{% for h in s.grid.hours %}<option value="{{ loop.index0 }}"{% if h == 17 %} selected{% endif %}>{{ "%02d:00" | format(h) }}</option>{% endfor %}</select>
+      <label for="ex-agents">Therapists on shift: <output id="ex-agents-out" for="ex-agents"></output></label>
+      <input id="ex-agents" type="range" min="{{ s.grid.agents | first }}" max="{{ s.grid.agents | last }}" step="1" value="3">
+    </div>
+    <div>
+      <dl class="readout">
+        <div><dt>Requests per hour</dt><dd id="ex-arrivals"></dd></div>
+        <div><dt>On the current rota</dt><dd id="ex-baseline"></dd></div>
+        <div><dt>Start within {{ s.grid.target_wait_min | int }} min</dt><dd id="ex-sl"></dd></div>
+        <div><dt>Average wait</dt><dd id="ex-asa"></dd></div>
+      </dl>
+      <p class="verdict" id="ex-verdict" aria-live="polite"></p>
+      <div class="sl-list" id="ex-curve" aria-label="Service level for each team size at this hour"></div>
+    </div>
+  </div>
+  <noscript><p class="sub">The explorer needs JavaScript; the scenario table above carries the same results.</p></noscript>
+  <script type="application/json" id="grid-data">{{ grid_json | safe }}</script>
+</section>
+
+<section id="quality" class="panel">
+  <h2>Data quality and reconciliation</h2>
+  <p>The spa generator plants known problems in its exports and writes down which rows it touched; the checks below are scored against that list. The hotel checks run on the real data, where there is no answer key, so they report counts only.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Check</th><th scope="col">Data</th><th scope="col">What it looks for</th><th scope="col" class="num">Flagged</th><th scope="col" class="num">Planted</th><th scope="col" class="num">Recall</th></tr></thead>
+    <tbody>{% for c in s.data_quality %}<tr><th scope="row">{{ c.name }}</th><td><span class="badge {{ c.source }}">{{ c.source }}</span></td><td>{{ c.description }}</td><td class="num">{{ "{:,}".format(c.flagged) }}</td><td class="num">{{ c.planted if c.planted is not none else "—" }}</td><td class="num">{{ c.recall | pct if c.recall is not none else "—" }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% set i = s.idempotence %}
+  <p class="sub">Incremental load: {{ i.files_loaded }} weekly export files loaded; a second pass over the same files loaded {{ i.files_loaded_on_rerun }} and skipped {{ i.files_skipped_on_rerun }}. Silver and gold tables were {{ "unchanged" if i.tables_unchanged else "CHANGED" }} after the rerun. A file that comes back with different content stops the load instead of being merged silently.</p>
+</section>
+
+<section id="limits" class="panel">
+  <h2>What this does not show</h2>
+  <ul class="limits">
+    <li>The spa, its therapists, prices and data problems are synthetic. Its demand follows real hotel guest counts, but the hour-of-day and weekday shapes are assumptions set in the generator.</li>
+    <li>Hotel room capacity is an estimate (the busiest night observed), so occupancy near 100% means "as full as it ever got", not a measured sell-out.</li>
+    <li>Erlang C ignores abandonment, treatments that span two hours and therapist breaks. The model check above shows how far it sits from the simulation.</li>
+    <li>Recommendations marked <span class="badge hypothesis">hypothesis</span> in the brief are tests to run, not results; the scenarios hold demand fixed.</li>
+  </ul>
+</section>
+
+<section class="manifest">
+  <h2>Run manifest</h2>
+  <p>commit {{ s.manifest.git_commit or "n/a" }} · seed {{ s.manifest.seed }} · window {{ s.manifest.window_start }} to {{ s.manifest.window_end }} · {{ s.counts.export_files }} export files.</p>
+  <p>Data: Antonio, Almeida and Nunes (2019), "Hotel booking demand datasets", <em>Data in Brief</em> 22, 41–49 (article CC BY 4.0), read from the TidyTuesday mirror, sha256 <code>{{ s.manifest.data_sha256[:12] }}…</code>. Only aggregates are published here.</p>
+</section>
+</main>
+<script>{% include "explorer.js" %}</script>
+</body>
+</html>

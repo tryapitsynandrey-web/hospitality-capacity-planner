@@ -58,6 +58,21 @@ def test_treatments_fit_opening_hours(tmp_path: Path) -> None:
     assert checks.row(0) == (True, True, True)
 
 
+def test_requests_are_served_in_order_of_their_clamped_start(tmp_path: Path) -> None:
+    # booking ids follow the order requests were assigned; first come, first served means
+    # that order must match the requested start the guest was offered, after the closing clamp
+    generate(GUESTS, tmp_path, CONFIG)
+    per_day = (
+        bookings(tmp_path)
+        .unique("booking_id", keep="first")
+        .sort("booking_id")
+        .group_by(pl.col("requested_start").dt.date().alias("day"), maintain_order=True)
+        .agg(in_order=(pl.col("requested_start").diff().dt.total_minutes() >= 0).all())
+    )
+    assert per_day.height == GUESTS.height
+    assert per_day["in_order"].all()
+
+
 def test_no_wait_longer_than_an_hour(tmp_path: Path) -> None:
     generate(GUESTS, tmp_path, CONFIG)
     served = bookings(tmp_path).filter(pl.col("start").is_not_null())

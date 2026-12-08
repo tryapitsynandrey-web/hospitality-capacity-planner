@@ -248,9 +248,11 @@ def _cancellations(lead_time: list[dict[str, Any]]) -> Recommendation:
             f"lead times ({int(worst['bookings']):,} bookings in that band)."
         ),
         action=(
-            "Trial a deposit or a reconfirmation 30 days before arrival for that band and "
-            "compare its cancellation rate with the months before. A hypothesis: the data "
-            "does not show why guests cancel."
+            "Trial a deposit or a reconfirmation 30 days before arrival for that band, on a "
+            "random half of its new bookings, and compare with the other half over the same "
+            "weeks, so season and booking mix do not drive the result. Track booking "
+            "conversion as well as cancellations, and count no-shows separately. A hypothesis: "
+            "the data does not show why guests cancel."
         ),
         basis="hypothesis",
     )

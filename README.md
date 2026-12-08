@@ -53,7 +53,7 @@ Generated from `artefacts/summary.json` (seed 7, 119,390 hotel bookings, 16,720 
 
 **Erlang C and the simulation disagree, and the report shows both.** The simulated spa turns a guest away after an hour, which drains its queue; Erlang C assumes everyone waits and scores overloaded hours as 0% by convention. Per weekday, the simulation starts 67–75% of live requests within 30 minutes, and Erlang C on the same rota gives 53–63%, lower on all seven days in this run. The scenarios are sensitivity analysis on staffing, not a forecast of service.
 
-**Long lead times cancel most.** At the Resort Hotel, 6% of bookings made less than a week ahead were cancelled, against 42% of those made 180 days or more ahead (City Hotel: 12% to 64%). The brief turns that into a deposit or reconfirmation test for the riskiest band. It is labelled a hypothesis: the data shows who cancels, not why.
+**Long lead times cancel most.** At the Resort Hotel, 6% of bookings made less than a week ahead were cancelled, against 42% of those made 180 days or more ahead (City Hotel: 12% to 64%). The brief turns that into a deposit or reconfirmation trial for the riskiest band, run on a random half of its bookings against the other half in the same weeks, tracking conversion and no-shows as well as cancellations. It is labelled a hypothesis: the data shows who cancels, not why.
 
 ## How it works
 

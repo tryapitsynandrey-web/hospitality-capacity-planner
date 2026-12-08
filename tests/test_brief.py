@@ -71,6 +71,7 @@ def test_cancellation_rule_names_the_worst_band() -> None:
     assert "180+ days" in rec.title  # the City Hotel row is not the Resort's problem
     assert "45%" in rec.evidence and "25%" in rec.evidence
     assert rec.basis == "hypothesis"
+    assert "random half" in rec.action and "same weeks" in rec.action  # concurrent control
 
 
 def test_brief_needs_two_full_weeks() -> None:

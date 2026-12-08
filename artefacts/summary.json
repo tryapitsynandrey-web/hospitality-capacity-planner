@@ -1,6 +1,6 @@
 {
  "manifest": {
-  "git_commit": "4824ffc",
+  "git_commit": "2c953a8",
   "data_sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
   "seed": 7,
   "window_start": "2015-07-15",
@@ -6626,7 +6626,7 @@
    {
     "title": "Cancellations: bookings made 180+ days ahead",
     "evidence": "42% of Resort bookings made 180+ days ahead were cancelled, against 28% for all lead times (7,756 bookings in that band).",
-    "action": "Trial a deposit or a reconfirmation 30 days before arrival for that band and compare its cancellation rate with the months before. A hypothesis: the data does not show why guests cancel.",
+    "action": "Trial a deposit or a reconfirmation 30 days before arrival for that band, on a random half of its new bookings, and compare with the other half over the same weeks, so season and booking mix do not drive the result. Track booking conversion as well as cancellations, and count no-shows separately. A hypothesis: the data does not show why guests cancel.",
     "basis": "hypothesis"
    }
   ]
